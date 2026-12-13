@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<search>
+  <entry>
+    <title>Hexo 使用历程</title>
+    <url>/posts/Hexo.html</url>
+    <content><![CDATA[<blockquote>
+<p>Hexo 与 Butterfly主题部署到 Github 的使用历程记录</p>
+</blockquote>
+<p><img src="https://pic1.imgdb.cn/item/687d07c458cb8da5c8c8aa53.png"></p>
+<h2 id="配置环境"><a href="#配置环境" class="headerlink" title="配置环境"></a>配置环境</h2><h3 id="安装工具"><a href="#安装工具" class="headerlink" title="安装工具"></a>安装工具</h3><ul>
+<li><a href="https://nodejs.cn/">Node.js</a></li>
+<li><a href="https://git-scm.com/">Git</a></li>
+<li><a href="https://code.visualstudio.com/">Visual Studio Code </a></li>
+<li><a href="https://hungdao.lanzoum.com/b0rafdhcf">一键备份Hexo与Butterfly主题文件工具</a></li>
+</ul>
+<h3 id="设置国内镜像源"><a href="#设置国内镜像源" class="headerlink" title="设置国内镜像源"></a>设置国内镜像源</h3><ul>
+<li>查询当前使用镜像源</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">npm get registry</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li>淘宝</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">npm config set registry https://registry.npmmirror.com/</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li>腾讯</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">npm config set registry https://mirrors.cloud.tencent.com/npm/</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li>CNPM</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">npm config set registry https://r.cnpmjs.org/</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li>还原官方镜像源</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">npm config set registry https://registry.npmjs.org/ </span><br></pre></td></tr></table></figure>
+
+<h2 id="Github-配置"><a href="#Github-配置" class="headerlink" title="Github 配置"></a>Github 配置</h2><h3 id="Git-配置"><a href="#Git-配置" class="headerlink" title="Git 配置"></a>Git 配置</h3><ul>
+<li>设置用户名与邮箱</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">git config --global user.name &quot;GitHub 用户名&quot;</span><br><span class="line">git config --global user.email &quot;GitHub 邮箱&quot;</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li>创建 SSH 密钥，一直回车确定</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">ssh-keygen -t rsa -C &quot;GitHub 邮箱&quot;</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li>把密钥添加至 GIthub 的 SSH and GPG keys 中</li>
+</ul>
+<p>1.进入 <code>C:\Users\用户名\.ssh</code> 目录（要勾选显示“隐藏的项目”），用记事本打开公钥 id_rsa.pub 文件并复制里面的内容。</p>
+<p>2.登陆 GitHub ，进入 Settings 页面，选择左边栏的 SSH and GPG keys，点击 New SSH key。</p>
+<p>3.填写 Title，粘贴复制的 id_rsa.pub 内容到 Key 中，点击 Add SSH key 完成添加。</p>
+<ul>
+<li>验证连接是否成功</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">ssh -T git@github.com</span><br></pre></td></tr></table></figure>
+
+<h2 id="部署-Hexo"><a href="#部署-Hexo" class="headerlink" title="部署 Hexo"></a>部署 Hexo</h2><h3 id="安装"><a href="#安装" class="headerlink" title="安装"></a>安装</h3><ul>
+<li>CMD 执行全局安装</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">npm install -g hexo-cli hexo</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li>再存放目录 CMD 执行初始化</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">hexo init</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li>测试是否成功</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">hexo s</span><br></pre></td></tr></table></figure>
+
+<h2 id="主题-Butterfly"><a href="#主题-Butterfly" class="headerlink" title="主题 Butterfly"></a>主题 Butterfly</h2><h3 id="模块"><a href="#模块" class="headerlink" title="模块"></a>模块</h3><ul>
+<li>渲染器</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">npm install hexo-renderer-pug hexo-renderer-stylus --save</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li>本地搜索</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">npm install hexo-generator-searchdb --save</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li>部署模块</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">npm install hexo-deployer-git --save</span><br></pre></td></tr></table></figure>
+
+]]></content>
+      <categories>
+        <category>Hexo</category>
+      </categories>
+      <tags>
+        <tag>Butterfly主题</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>NERT 三菱传输软件与修复工具</title>
+    <url>/posts/NERT.html</url>
+    <content><![CDATA[<blockquote>
+<p>NERT 三菱CNC系统程序传输电脑端传输软件修复工具</p>
+</blockquote>
+<p><img src="https://pic1.imgdb.cn/item/688333e258cb8da5c8db6cf6.png"></p>
+<h2 id="下载"><a href="#下载" class="headerlink" title="下载"></a>下载</h2><ul>
+<li><a href="https://hungdao.lanzoum.com/b0ra5iwdg">蓝奏云</a> - 密码：1234</li>
+</ul>
+<h2 id="功能"><a href="#功能" class="headerlink" title="功能"></a>功能</h2><ul>
+<li>自动修复各项异常问题</li>
+</ul>
+<h2 id="说明"><a href="#说明" class="headerlink" title="说明"></a>说明</h2><ul>
+<li>NERT全称“NC Explorer Repair Tool”，是 NC Explorer 程序运行错误的修复工具</li>
+<li>本程序运行时如出现安全软件提示病毒或损坏计算机等内容，请忽略此类提示或将程序赋予白名单，程序不存在任何病毒与损坏计算机等操作</li>
+<li>可修复的内容包括由文件丢失、自动启动配置错误、权限不足导致的程序传输功能无法正常使用问题，运行时程序会读取系统注册表、操作注册表、创建快捷方式、复制文件、设置自启动项等操作</li>
+<li>在此声明程序仅供参考学习，不会收取任何费用，使用中出现任何问题作者概不负责</li>
+</ul>
+]]></content>
+      <categories>
+        <category>易语言开发</category>
+      </categories>
+      <tags>
+        <tag>修复工具</tag>
+      </tags>
+  </entry>
+</search>
