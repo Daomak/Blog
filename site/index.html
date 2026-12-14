@@ -1,0 +1,263 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>关于网站 | Daomak - Blog</title><meta name="author" content="Daomak"><meta name="copyright" content="Daomak"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="这个博客用什么生成、怎么发布、跑在哪台机器上。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="关于网站">
+<meta property="og:url" content="https://www.daomak.com/site/index.html">
+<meta property="og:site_name" content="Daomak - Blog">
+<meta property="og:description" content="这个博客用什么生成、怎么发布、跑在哪台机器上。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.daomak.com/img/favicon.png">
+<meta property="article:published_time" content="2019-12-14T13:40:00.000Z">
+<meta property="article:modified_time" content="2019-12-14T13:40:00.000Z">
+<meta property="article:author" content="Daomak">
+<meta property="article:tag" content="Daomak,daomak,Hexo,Blog,IT">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://www.daomak.com/img/favicon.png"><script type="application/ld+json"></script><link rel="shortcut icon" href="/img/favicon.ico"><link rel="canonical" href="https://www.daomak.com/site/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.7.3"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: {"defaultEncoding":2,"translateDelay":0,"msgToTraditionalChinese":"繁","msgToSimplifiedChinese":"簡"},
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":true,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多',
+    errorText: '画廊加载失败'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: true,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '关于网站',
+  isHighlightShrink: false,
+  isToc: false,
+  pageType: 'page'
+}</script><meta name="generator" content="Hexo 8.1.2"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/favicon.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">2</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">2</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">2</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><span class="site-page group"><span> 文章</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></li><li><a class="site-page child" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></li></ul></div><div class="menus_item"><span class="site-page group"><span> 我的</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/nas/"><i class="fa-fw fas fa-cloud"></i><span> NAS</span></a></li><li><a class="site-page child" href="/daokits/"><i class="fa-fw fa fa-briefcase"></i><span> DaoKits</span></a></li></ul></div><div class="menus_item"><span class="site-page group"><span> 关于</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/about/"><i class="fa-fw fas fa-user"></i><span> 关于我</span></a></li><li><a class="site-page child" href="/site/"><i class="fa-fw fa fa-server"></i><span> 关于网站</span></a></li><li><a class="site-page child" href="/link/"><i class="fa-fw fas fa-link"></i><span> 技术支持</span></a></li></ul></div></div></div></div><div class="page" id="body-wrap"><header class="not-top-img" id="page-header"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">Daomak - Blog</span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><span class="site-page group"><span> 文章</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></li><li><a class="site-page child" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></li></ul></div><div class="menus_item"><span class="site-page group"><span> 我的</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/nas/"><i class="fa-fw fas fa-cloud"></i><span> NAS</span></a></li><li><a class="site-page child" href="/daokits/"><i class="fa-fw fa fa-briefcase"></i><span> DaoKits</span></a></li></ul></div><div class="menus_item"><span class="site-page group"><span> 关于</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/about/"><i class="fa-fw fas fa-user"></i><span> 关于我</span></a></li><li><a class="site-page child" href="/site/"><i class="fa-fw fa fa-server"></i><span> 关于网站</span></a></li><li><a class="site-page child" href="/link/"><i class="fa-fw fas fa-link"></i><span> 技术支持</span></a></li></ul></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><h1 class="title-seo">关于网站</h1></header><main class="layout hide-aside" id="content-inner"><div id="page"><div class="page-title">关于网站</div><div class="container" id="article-container"><blockquote>
+<p>这个站点没有服务器，只有一堆提前生成好的 HTML。</p>
+</blockquote>
+<h2 id="一句话概括"><a href="#一句话概括" class="headerlink" title="一句话概括"></a>一句话概括</h2><p>写 Markdown → Hexo 编译成静态文件 → 推到 GitHub 仓库 → GitHub Pages 直接对外提供 → 域名解析到 Pages，前面再垫一层 Fastly 缓存。</p>
+<p>没有数据库，没有后端接口，也没有容器。所谓”动态”，都是浏览器里的脚本补出来的。</p>
+<h2 id="用了什么"><a href="#用了什么" class="headerlink" title="用了什么"></a>用了什么</h2><table>
+<thead>
+<tr>
+<th>环节</th>
+<th>使用的工具</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>生成</td>
+<td>Hexo</td>
+<td>把 Markdown 与模板编译成静态 HTML。线上现有页面由 7.3.0 生成，本地工程已升级到 8.1.2</td>
+</tr>
+<tr>
+<td>主题</td>
+<td>Butterfly</td>
+<td>布局、侧栏、目录、深色模式与搜索入口；本地依赖 5.7.3，样式经覆盖后输出到 <code>/css/index.css</code></td>
+</tr>
+<tr>
+<td>渲染</td>
+<td>marked &#x2F; pug &#x2F; stylus</td>
+<td>文章走 marked，布局走 pug，主题样式走 stylus，构建时统一编译</td>
+</tr>
+<tr>
+<td>搜索</td>
+<td>hexo-generator-searchdb</td>
+<td>构建时把全部文章抽成 <code>/search.json</code>，前端加载后本地检索，不依赖搜索服务</td>
+</tr>
+<tr>
+<td>脚本</td>
+<td>原生 JS</td>
+<td>主题 5.x 已不依赖 jQuery，交互逻辑由 <code>utils.js</code>、<code>main.js</code> 直接实现</td>
+</tr>
+</tbody></table>
+<h2 id="一次发布经过什么"><a href="#一次发布经过什么" class="headerlink" title="一次发布经过什么"></a>一次发布经过什么</h2><ol>
+<li><strong>写</strong>：文章放进 <code>source/_posts</code>，独立页面放进 <code>source/&lt;slug&gt;/index.md</code>，用 front-matter 声明标题、日期、布局。</li>
+<li><strong>生成</strong>：<code>hexo clean &amp;&amp; hexo generate</code>，产物落在 <code>public/</code>。文章地址由 <code>permalink: posts/:title.html</code> 决定，所以线上是 <code>/posts/xxx.html</code> 这种带后缀的形式。</li>
+<li><strong>发布</strong>：<code>hexo deploy</code> 调用 hexo-deployer-git，把 <code>public/</code> 的内容推送到 <code>Daomak/Daomak.github.io</code> 的 <code>main</code> 分支，提交信息形如 <code>Site updated: 2026-11-08 20:18:46</code>。</li>
+<li><strong>上线</strong>：仓库没有配置 GitHub Actions，也没有 <code>.nojekyll</code>，Pages 直接把 main 分支的文件当作静态站点对外提供。</li>
+<li><strong>缓存</strong>：边缘节点按十分钟缓存，响应头是 <code>Cache-Control: max-age=600</code>，同时带 <code>ETag</code>。发布后短时间内看到旧页面，是缓存还没过期。</li>
+</ol>
+<h2 id="跑在哪台机器上"><a href="#跑在哪台机器上" class="headerlink" title="跑在哪台机器上"></a>跑在哪台机器上</h2><ul>
+<li><strong>托管</strong>：GitHub Pages。响应头是 <code>Server: GitHub.com</code>，免费，没有带宽账单。</li>
+<li><strong>仓库</strong>：<code>Daomak/Daomak.github.io</code>，约 1.05 MB，2026 年 7 月建立，默认分支 <code>main</code>，根目录含 <code>CNAME</code>。</li>
+<li><strong>分支</strong>：<code>main</code>。线上文件就是仓库文件，中间没有构建步骤。</li>
+<li><strong>域名</strong>：<code>www.daomak.com</code>。HTTPS 证书由 Pages 自动签发与续期。</li>
+<li><strong>DNS</strong>：DNSPod，权威服务器 <code>gold.dnspod.net</code> 与 <code>seed.dnspod.net</code>；<code>www</code> 是 CNAME 指向 <code>daomak.github.io</code>，根域 A 记录指向 GitHub 的四个地址。</li>
+<li><strong>边缘</strong>：Fastly。回源区域 japaneast，响应头带 <code>Via: varnish</code> 与 <code>X-Served-By</code>。</li>
+<li><strong>后端</strong>：没有。无数据库、无服务端渲染，评论系统目前也未启用。</li>
+</ul>
+<h2 id="浏览器里做了什么"><a href="#浏览器里做了什么" class="headerlink" title="浏览器里做了什么"></a>浏览器里做了什么</h2><ul>
+<li><strong>本地搜索</strong>：进入页面时异步取回 <code>/search.json</code>（当前约 24 KB），在内存里匹配，所以搜索不需要任何服务端。</li>
+<li><strong>图片查看</strong>：Fancybox 的样式表用 <code>media=&quot;print&quot; onload</code> 的写法延后加载，避免阻塞首屏渲染。</li>
+<li><strong>访问统计</strong>：不蒜子统计访问量与访客数；页脚另有一段独立脚本，按起始时间算出”已运行”的天数与时分秒，每秒刷新。</li>
+<li><strong>繁简转换与深色模式</strong>：由主题脚本 <code>tw_cn.js</code> 与主题配置控制，切换状态记在浏览器本地。</li>
+</ul>
+<h2 id="这套方案的代价"><a href="#这套方案的代价" class="headerlink" title="这套方案的代价"></a>这套方案的代价</h2><ul>
+<li><strong>首屏依赖外部资源</strong>：图标库与图片托管都走外部 CDN，网络不好时会拖慢加载，这是页面偶尔”要等一会儿”的主要原因。</li>
+<li><strong>搜索初始化偏晚</strong>：搜索逻辑绑在 <code>window.load</code> 之后，要等全部资源就绪才开始预取索引。</li>
+<li><strong>整份推送</strong>：每次部署推的是整个 <code>public/</code>，仓库里存的是生成物而非源码，历史文章只存在于生成结果中。谁执行 <code>hexo deploy</code>，线上就是谁那一份。</li>
+<li><strong>缓存十分钟</strong>：改完立刻刷新可能还是旧的，需要等缓存过期或强制刷新。</li>
+</ul>
+<hr>
+<p>以上数字与配置会随站点变动，以实际为准。</p>
+</div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2019 - 2026 By Daomak</span></div><div class="footer_custom_text"><div class="footer_custom_text"><span id="runTime"></span><script>let st=new Date("2019/01/01 00:00:00").getTime();function f(n){return n<10?"0"+n:n;}setInterval(function(){let t=Date.now()-st;let d=Math.floor(t/86400000);let h=Math.floor((t%86400000)/3600000);let m=Math.floor((t%3600000)/60000);let s=Math.floor((t%60000)/1000);document.getElementById("runTime").innerText="本网站已运行 "+d+"天"+h+"小时"+f(m)+"分"+f(s)+"秒";},1000);</script></div></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="translateLink" type="button" title="简繁转换">繁</button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.3"></script><script src="/js/main.js?v=5.7.3"></script><script src="/js/tw_cn.js?v=5.7.3"></script><div class="js-pjax"></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.7.3"></script></div></div></body></html>

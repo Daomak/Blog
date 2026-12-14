@@ -6,7 +6,7 @@
     <content><![CDATA[<blockquote>
 <p>Hexo 与 Butterfly主题部署到 Github 的使用历程记录</p>
 </blockquote>
-<p><img src="https://pic1.imgdb.cn/item/687d07c458cb8da5c8c8aa53.png"></p>
+<p><img src="https://pic1.imgdb.cn/i/034qdqXgHu2lPGl8noUj94.webp"></p>
 <h2 id="配置环境"><a href="#配置环境" class="headerlink" title="配置环境"></a>配置环境</h2><h3 id="安装工具"><a href="#安装工具" class="headerlink" title="安装工具"></a>安装工具</h3><ul>
 <li><a href="https://nodejs.cn/">Node.js</a></li>
 <li><a href="https://git-scm.com/">Git</a></li>
@@ -91,10 +91,10 @@
 
 ]]></content>
       <categories>
-        <category>Hexo</category>
+        <category>博客</category>
       </categories>
       <tags>
-        <tag>Butterfly主题</tag>
+        <tag>Hexo</tag>
       </tags>
   </entry>
   <entry>
@@ -103,7 +103,7 @@
     <content><![CDATA[<blockquote>
 <p>NERT 三菱CNC系统程序传输电脑端传输软件修复工具</p>
 </blockquote>
-<p><img src="https://pic1.imgdb.cn/item/688333e258cb8da5c8db6cf6.png"></p>
+<p><img src="https://pic1.imgdb.cn/i/034qgTyzcuLDgCmz6ywuHb.webp"></p>
 <h2 id="下载"><a href="#下载" class="headerlink" title="下载"></a>下载</h2><ul>
 <li><a href="https://hungdao.lanzoum.com/b0ra5iwdg">蓝奏云</a> - 密码：1234</li>
 </ul>
@@ -118,10 +118,10 @@
 </ul>
 ]]></content>
       <categories>
-        <category>易语言开发</category>
+        <category>开发</category>
       </categories>
       <tags>
-        <tag>修复工具</tag>
+        <tag>修复功能</tag>
       </tags>
   </entry>
 </search>

@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DaoKits · Windows 一站式工具箱</title>
+  <meta name="description" content="DaoKits 是一款面向 Windows 的一站式集成工具箱：硬件检测、系统优化、游戏调校、设备互联，本地运行。" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="apple-touch-icon" href="logo.png" />
+  <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;600;700;800&display=swap" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-side: #fbfcfd;
+      --bg-soft: #f4f6f9;
+      --line: #e3e7eb;
+      --line-soft: #edeff2;
+      --text: #1d2129;
+      --text-dim: #6b7280;
+      --text-faint: #9aa1ab;
+      --accent: #2563eb;
+      --accent-2: #38bdf8;
+      --accent-soft: #e8efff;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --shadow-soft: 0 20px 50px -20px rgba(37, 99, 235, 0.18);
+      --shadow-card: 0 10px 30px -12px rgba(29, 33, 41, 0.12);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI",
+        "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; }
+
+    .wrap { width: min(1120px, 92vw); margin: 0 auto; }
+
+    /* ---------- 顶部导航 ---------- */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img { width: 34px; height: 34px; border-radius: 9px; }
+    .brand-name { font-size: 19px; font-weight: 700; letter-spacing: 0.2px; }
+
+    .nav-links { display: flex; gap: 30px; align-items: center; }
+    .nav-links a {
+      font-size: 15px;
+      color: var(--text-dim);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 11px 22px;
+      border: 1px solid transparent;
+      background-clip: padding-box;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+    .btn-primary {
+      color: #fff;
+      background: linear-gradient(120deg, var(--accent), var(--accent-2));
+      background-clip: padding-box;
+      box-shadow: 0 10px 24px -10px rgba(37, 99, 235, 0.55);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -12px rgba(37, 99, 235, 0.6); }
+    .btn-ghost {
+      color: var(--text);
+      background: #fff;
+      border-color: #eceff3;
+    }
+    .btn-ghost:hover { border-color: #c9d2dc; background: var(--bg-side); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      position: relative;
+      padding: 96px 0 80px;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: -20% -10% auto;
+      height: 620px;
+      background:
+        radial-gradient(520px 380px at 18% 12%, rgba(37, 99, 235, 0.12), transparent 70%),
+        radial-gradient(460px 340px at 86% 4%, rgba(56, 189, 248, 0.16), transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13.5px;
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+    .badge .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+
+    h1 {
+      font-size: clamp(34px, 4.6vw, 52px);
+      line-height: 1.18;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+    h1 .grad {
+      background: linear-gradient(120deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-sub {
+      margin: 22px 0 34px;
+      font-size: 17.5px;
+      color: var(--text-dim);
+      max-width: 480px;
+    }
+
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    /* ---------- 应用窗口示意 ---------- */
+    .mock {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+    }
+    .mock-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--line-soft);
+    }
+    .mock-bar i { width: 10px; height: 10px; border-radius: 50%; background: #e3e7eb; }
+    .mock-bar i:nth-child(1) { background: #fca5a5; }
+    .mock-bar i:nth-child(2) { background: #fcd34d; }
+    .mock-bar i:nth-child(3) { background: #86efac; }
+    .mock-bar .title { margin-left: 10px; font-size: 13px; color: var(--text-faint); }
+
+    .mock-body {
+      padding: 18px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      background: var(--bg-side);
+    }
+    .mock-card {
+      background: #fff;
+      border: 1px solid var(--line-soft);
+      border-radius: var(--radius-md);
+      padding: 15px 16px;
+    }
+    .mock-card .head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .mock-card .head .dot { width: 6px; height: 6px; border-radius: 50%; }
+    .mock-card .head .tag { font-size: 13px; color: var(--text-faint); }
+    .mock-card .title { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+    .mock-card .meta { font-size: 12.5px; color: var(--text-dim); }
+    .blur { filter: blur(4px); user-select: none; }
+
+    /* ---------- 通用区块 ---------- */
+    section { padding: 88px 0; }
+    .sec-head { max-width: 560px; margin-bottom: 48px; }
+    .sec-head .kicker {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .sec-head h2 { font-size: clamp(26px, 3vw, 34px); font-weight: 700; letter-spacing: -0.3px; }
+    .sec-head p { margin-top: 14px; color: var(--text-dim); font-size: 16px; }
+
+    /* ---------- 功能卡片 ---------- */
+    .features { background: var(--bg-side); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid var(--line-soft);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+    }
+    .card:hover { transform: translateY(-6px); border-color: #d8e0ea; }
+    .icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--accent-soft);
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+    .icon svg { width: 22px; height: 22px; }
+    .card h3 { font-size: 17.5px; font-weight: 700; margin-bottom: 10px; }
+    .card p { font-size: 14.5px; color: var(--text-dim); }
+
+    /* ---------- 亮点 ---------- */
+    .highlights { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .hl {
+      border-left: 3px solid var(--accent);
+      padding: 6px 0 6px 24px;
+    }
+    .hl h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+    .hl p { font-size: 14.5px; color: var(--text-dim); }
+
+    /* ---------- 底部 ---------- */
+    footer {
+      border-top: 1px solid var(--line-soft);
+      padding: 40px 0;
+    }
+    .foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      color: var(--text-faint);
+      font-size: 14px;
+    }
+    .foot .brand-name { color: var(--text); }
+
+    /* ---------- 入场动效 ---------- */
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      html { scroll-behavior: auto; }
+    }
+
+    /* ---------- 响应式 ---------- */
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .highlights { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 620px) {
+      .nav-links a:not(.btn) { display: none; }
+      .grid { grid-template-columns: 1fr; }
+      .mock-body { grid-template-columns: 1fr; }
+      .hero { padding: 64px 0 56px; }
+      section { padding: 64px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== 顶部导航 ===== -->
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top">
+        <img src="logo.png" alt="DaoKits Logo" />
+        <span class="brand-name">DaoKits</span>
+      </a>
+      <nav class="nav-links">
+        <a href="https://www.daomak.com" target="_blank" rel="noopener">作者</a>
+        <a href="https://github.com/Daomak/DaoKits" target="_blank" rel="noopener">GitHub 仓库</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== Hero ===== -->
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="badge"><span class="dot"></span> Windows 一站式集成工具箱</span>
+        <h1>把常用的电脑工具，<br />收进<span class="grad">一个窗口</span></h1>
+        <p class="hero-sub">
+          DaoKits 面向 Windows 桌面，集硬件检测、系统优化、游戏调校与设备互联于一体。
+          界面清爽、本地运行，免去在多个程序之间来回切换。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://github.com/Daomak/DaoKits/releases/download/setup/DaoKits_setup.exe" target="_blank" rel="noopener">下载 Windows 版</a>
+          <a class="btn btn-ghost" href="https://www.ilanzou.com/s/5xkyopKdv" target="_blank" rel="noopener">备用下载</a>
+        </div>
+      </div>
+
+      <!-- 应用窗口示意（纯 CSS，数据做模糊处理） -->
+      <div class="mock reveal in" aria-hidden="true">
+        <div class="mock-bar">
+          <i></i><i></i><i></i>
+          <span class="title">DaoKits</span>
+        </div>
+        <div class="mock-body">
+          <div class="mock-card">
+            <div class="head"><span class="dot" style="background:#2563eb"></span><span class="tag">CPU</span></div>
+            <div class="title blur">Ryzen 7 ········</div>
+            <div class="meta blur">8 核 8 线程 ······</div>
+          </div>
+          <div class="mock-card">
+            <div class="head"><span class="dot" style="background:#16a34a"></span><span class="tag">内存</span></div>
+            <div class="title blur">DDR5 ··· GB</div>
+            <div class="meta blur">1 条 · ····· MT/s</div>
+          </div>
+          <div class="mock-card">
+            <div class="head"><span class="dot" style="background:#7c3aed"></span><span class="tag">显卡</span></div>
+            <div class="title blur">RTX ····· · GB</div>
+            <div class="meta blur">驱动 ········</div>
+          </div>
+          <div class="mock-card">
+            <div class="head"><span class="dot" style="background:#8b5cf6"></span><span class="tag">主板</span></div>
+            <div class="title blur">B850M ·····</div>
+            <div class="meta blur">BIOS ········</div>
+          </div>
+          <div class="mock-card">
+            <div class="head"><span class="dot" style="background:#f59e0b"></span><span class="tag">硬盘</span></div>
+            <div class="title blur">NVMe ··· GB</div>
+            <div class="meta blur">剩余 ········</div>
+          </div>
+          <div class="mock-card">
+            <div class="head"><span class="dot" style="background:#db2777"></span><span class="tag">显示器</span></div>
+            <div class="title blur">1920 × 1080</div>
+            <div class="meta blur">···· Hz ···· bit</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 功能 ===== -->
+  <section class="features" id="features">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="kicker">Features</div>
+        <h2>一套工具箱，覆盖日常电脑需求</h2>
+        <p>从看清硬件配置，到调校系统与游戏，再到手机电脑互联，常用能力集中在同一界面内完成。</p>
+      </div>
+      <div class="grid">
+        <div class="card reveal">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="4" width="16" height="16" rx="3" /><path d="M9 9h6v6H9z" /><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3" />
+            </svg>
+          </div>
+          <h3>硬件检测</h3>
+          <p>一览 CPU、内存、显卡、硬盘、主板、显示器、网卡等核心配置，点击卡片即可查看更详细的规格信息。</p>
+        </div>
+        <div class="card reveal">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3l2.4 5.4L20 10l-5.6 1.6L12 17l-2.4-5.4L4 10l5.6-1.6z" /><path d="M19 15l1.2 2.6L23 19l-2.8.4L19 22l-1.2-2.6L15 19l2.8-.4z" />
+            </svg>
+          </div>
+          <h3>系统优化</h3>
+          <p>电源计划调度、鼠标加速、系统动画等常用调校项，按预设一键套用，也可随时恢复到系统默认状态。</p>
+        </div>
+        <div class="card reveal">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 12h4l2-6 2 12 2-6h4" />
+            </svg>
+          </div>
+          <h3>游戏优化</h3>
+          <p>游戏滤镜与显卡数字振动按游戏独立待命，进游戏自动生效、退出自动还原，不同游戏之间互不干扰。</p>
+        </div>
+        <div class="card reveal">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="7" y="2" width="10" height="20" rx="2.5" /><path d="M11 18h2" />
+            </svg>
+          </div>
+          <h3>互联服务</h3>
+          <p>同一局域网下，手机与电脑免配对码直连，文件互传像连接蓝牙一样简单，设备记录可长期信任。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 亮点 ===== -->
+  <section id="highlights">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="kicker">Highlights</div>
+        <h2>简洁、轻量、本地优先</h2>
+      </div>
+      <div class="highlights">
+        <div class="hl reveal">
+          <h3>本地运行</h3>
+          <p>硬件信息与系统调校均在本机完成，核心数据不上传，使用过程更安心。</p>
+        </div>
+        <div class="hl reveal">
+          <h3>轻量高效</h3>
+          <p>产物体积小巧，硬件采集毫秒级完成，不拖慢首屏，也不引入多余的运行时依赖。</p>
+        </div>
+        <div class="hl reveal">
+          <h3>现代界面</h3>
+          <p>与应用一致的清爽配色与卡片式布局，信息分组清晰，常用功能一眼可达。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 底部 ===== -->
+  <footer>
+    <div class="wrap foot">
+      <div class="brand">
+        <img src="logo.png" alt="" style="width:26px;height:26px;border-radius:7px" />
+        <span class="brand-name">DaoKits</span>
+        <span>· Windows 一站式工具箱</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // 入场渐显（尊重减少动态偏好）
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduce) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.15 });
+      document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+    } else {
+      document.querySelectorAll(".reveal").forEach((el) => el.classList.add("in"));
+    }
+  </script>
+</body>
+</html>
