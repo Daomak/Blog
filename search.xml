@@ -1,94 +1,323 @@
 <?xml version="1.0" encoding="utf-8"?>
 <search>
   <entry>
-    <title>Hexo 使用历程</title>
+    <title>Hexo + Butterfly 博客搭建与部署教程</title>
     <url>/posts/Hexo.html</url>
     <content><![CDATA[<blockquote>
 <p>Hexo 与 Butterfly主题部署到 Github 的使用历程记录</p>
 </blockquote>
 <p><img src="https://pic1.imgdb.cn/i/034qdqXgHu2lPGl8noUj94.webp"></p>
-<h2 id="配置环境"><a href="#配置环境" class="headerlink" title="配置环境"></a>配置环境</h2><h3 id="安装工具"><a href="#安装工具" class="headerlink" title="安装工具"></a>安装工具</h3><ul>
+<p>Hexo 是把 Markdown 变成静态网页的生成器，Butterfly 是套在它外面的主题，GitHub Pages 负责托管。三件事分开看：写作只管 Markdown，Hexo 负责把文章和配置算成 HTML，主题决定长什么样，托管只认最终生成的 public 目录。</p>
+<p>下面从空机器开始，到域名能打开为止。</p>
+<h2 id="环境准备"><a href="#环境准备" class="headerlink" title="环境准备"></a>环境准备</h2><h3 id="安装工具"><a href="#安装工具" class="headerlink" title="安装工具"></a>安装工具</h3><ul>
 <li><a href="https://nodejs.cn/">Node.js</a></li>
 <li><a href="https://git-scm.com/">Git</a></li>
 <li><a href="https://code.visualstudio.com/">Visual Studio Code </a></li>
-<li><a href="https://hungdao.lanzoum.com/b0rafdhcf">一键备份Hexo与Butterfly主题文件工具</a></li>
 </ul>
-<h3 id="设置国内镜像源"><a href="#设置国内镜像源" class="headerlink" title="设置国内镜像源"></a>设置国内镜像源</h3><ul>
-<li>查询当前使用镜像源</li>
-</ul>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">npm get registry</span><br></pre></td></tr></table></figure>
+<p>装两样东西，版本要对。</p>
+<table>
+<thead>
+<tr>
+<th>组件</th>
+<th>要求</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Node.js</td>
+<td>Hexo 8 最低 20.19，装 20 或 22 的 LTS</td>
+<td>版本低了 <code>hexo</code> 命令直接报错，不是配置问题</td>
+</tr>
+<tr>
+<td>Git</td>
+<td>任意较新版本</td>
+<td>拉主题、部署都靠它</td>
+</tr>
+</tbody></table>
+<p>装完在终端核对：</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">node -v</span><br><span class="line">npm -v</span><br><span class="line">git --version</span><br></pre></td></tr></table></figure>
 
-<ul>
-<li>淘宝</li>
-</ul>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">npm config set registry https://registry.npmmirror.com/</span><br></pre></td></tr></table></figure>
+<p>国内网络把 npm 源换掉，能省掉大半的安装失败：</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">npm config <span class="built_in">set</span> registry https://registry.npmmirror.com</span><br></pre></td></tr></table></figure>
 
-<ul>
-<li>腾讯</li>
-</ul>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">npm config set registry https://mirrors.cloud.tencent.com/npm/</span><br></pre></td></tr></table></figure>
+<p>Windows 上不要用管理员权限装全局包，权限报错多数是因为这个。Mac 和 Linux 遇到 EACCES，改 npm 默认目录，不要用 sudo。</p>
+<h2 id="建站"><a href="#建站" class="headerlink" title="建站"></a>建站</h2><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">npm install -g hexo-cli</span><br><span class="line">hexo init blog</span><br><span class="line"><span class="built_in">cd</span> blog</span><br><span class="line">npm install</span><br></pre></td></tr></table></figure>
 
-<ul>
-<li>CNPM</li>
-</ul>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">npm config set registry https://r.cnpmjs.org/</span><br></pre></td></tr></table></figure>
+<p>生成出来的目录，各管什么：</p>
+<table>
+<thead>
+<tr>
+<th>目录或文件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>source/_posts</code></td>
+<td>文章，一篇一个 md</td>
+</tr>
+<tr>
+<td><code>source</code> 下其他目录</td>
+<td>独立页面，如 about、tags、categories</td>
+</tr>
+<tr>
+<td><code>themes</code></td>
+<td>主题</td>
+</tr>
+<tr>
+<td><code>_config.yml</code></td>
+<td>站点配置，最重要的一份</td>
+</tr>
+<tr>
+<td><code>public</code></td>
+<td>生成的静态文件，部署的就是它</td>
+</tr>
+<tr>
+<td><code>scaffolds</code></td>
+<td>新建文章的模板</td>
+</tr>
+</tbody></table>
+<p>本地预览：</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">hexo server</span><br></pre></td></tr></table></figure>
 
-<ul>
-<li>还原官方镜像源</li>
-</ul>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">npm config set registry https://registry.npmjs.org/ </span><br></pre></td></tr></table></figure>
+<p>浏览器打开 127.0.0.1:4000。端口被占用就加 <code>-p 4001</code>。</p>
+<h2 id="装-Butterfly"><a href="#装-Butterfly" class="headerlink" title="装 Butterfly"></a>装 Butterfly</h2><p>主题不要用 npm 装，用 git 克隆，升级和改源码都方便：</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">git <span class="built_in">clone</span> -b master https://github.com/jerryc127/hexo-theme-butterfly.git themes/butterfly</span><br><span class="line">npm install hexo-renderer-pug hexo-renderer-stylus --save</span><br></pre></td></tr></table></figure>
 
-<h2 id="Github-配置"><a href="#Github-配置" class="headerlink" title="Github 配置"></a>Github 配置</h2><h3 id="Git-配置"><a href="#Git-配置" class="headerlink" title="Git 配置"></a>Git 配置</h3><ul>
-<li>设置用户名与邮箱</li>
-</ul>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">git config --global user.name &quot;GitHub 用户名&quot;</span><br><span class="line">git config --global user.email &quot;GitHub 邮箱&quot;</span><br></pre></td></tr></table></figure>
+<p>这两个渲染器必须装，缺了主题的模板文件无法编译，表现是页面裸奔、没有样式。</p>
+<p>然后把主题自带的配置文件复制一份到根目录：</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="built_in">cp</span> themes/butterfly/_config.yml ./_config.butterfly.yml</span><br></pre></td></tr></table></figure>
 
-<ul>
-<li>创建 SSH 密钥，一直回车确定</li>
-</ul>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">ssh-keygen -t rsa -C &quot;GitHub 邮箱&quot;</span><br></pre></td></tr></table></figure>
+<p>Windows 命令行用 <code>copy themes\butterfly\_config.yml _config.butterfly.yml</code>。</p>
+<p>为什么要复制：根目录这份才是生效的，主题目录里那份升级时会被覆盖。以后所有主题相关的改动都写在 <code>_config.butterfly.yml</code>，升级主题时把它留着不动即可。</p>
+<p>最后在 <code>_config.yml</code> 里指定主题：</p>
+<figure class="highlight yaml"><table><tr><td class="code"><pre><span class="line"><span class="attr">theme:</span> <span class="string">butterfly</span></span><br></pre></td></tr></table></figure>
 
-<ul>
-<li>把密钥添加至 GIthub 的 SSH and GPG keys 中</li>
-</ul>
-<p>1.进入 <code>C:\Users\用户名\.ssh</code> 目录（要勾选显示“隐藏的项目”），用记事本打开公钥 id_rsa.pub 文件并复制里面的内容。</p>
-<p>2.登陆 GitHub ，进入 Settings 页面，选择左边栏的 SSH and GPG keys，点击 New SSH key。</p>
-<p>3.填写 Title，粘贴复制的 id_rsa.pub 内容到 Key 中，点击 Add SSH key 完成添加。</p>
-<ul>
-<li>验证连接是否成功</li>
-</ul>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">ssh -T git@github.com</span><br></pre></td></tr></table></figure>
+<h2 id="站点主配置"><a href="#站点主配置" class="headerlink" title="站点主配置"></a>站点主配置</h2><p><code>_config.yml</code> 里改动最多的几项。</p>
+<table>
+<thead>
+<tr>
+<th>键</th>
+<th>含义</th>
+<th>注意</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>title</code></td>
+<td>站点标题</td>
+<td>显示在浏览器标签和页头</td>
+</tr>
+<tr>
+<td><code>subtitle</code></td>
+<td>副标题</td>
+<td>首页大标题下方一行</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>站点描述</td>
+<td>影响搜索引擎摘要，写一两句实话，不要堆关键词</td>
+</tr>
+<tr>
+<td><code>keywords</code></td>
+<td>关键词</td>
+<td>逗号分隔，可有可无</td>
+</tr>
+<tr>
+<td><code>author</code></td>
+<td>作者名</td>
+<td>会显示在文章页和版权区</td>
+</tr>
+<tr>
+<td><code>language</code></td>
+<td>语言</td>
+<td>中文填 <code>zh-CN</code></td>
+</tr>
+<tr>
+<td><code>timezone</code></td>
+<td>时区</td>
+<td>填 <code>Asia/Shanghai</code>，不填会出现文章日期差一天</td>
+</tr>
+<tr>
+<td><code>url</code></td>
+<td>站点地址</td>
+<td>自定义域名要写全 <code>https://example.com</code>，子目录部署要带路径</td>
+</tr>
+<tr>
+<td><code>permalink</code></td>
+<td>文章链接格式</td>
+<td>建议 <code>posts/:title/</code>，要静态化用 <code>posts/:title.html</code></td>
+</tr>
+<tr>
+<td><code>post_asset_folder</code></td>
+<td>是否给每篇文章建资源目录</td>
+<td>设为 <code>true</code> 后图片和文章放一起，便于管理</td>
+</tr>
+</tbody></table>
+<p><code>url</code> 这一项最容易错。写成 <code>http://localhost:4000</code> 或者少写协议，部署后样式和图片会全部 404，因为生成的资源路径是相对的绝对地址。</p>
+<p><code>permalink</code> 改完，旧链接会失效。已经有流量的站点要慎重，或者配跳转。</p>
+<h2 id="Butterfly-常用配置"><a href="#Butterfly-常用配置" class="headerlink" title="Butterfly 常用配置"></a>Butterfly 常用配置</h2><p>主题配置项很多，按顺序改这几块就够用。</p>
+<h3 id="菜单"><a href="#菜单" class="headerlink" title="菜单"></a>菜单</h3><figure class="highlight yaml"><table><tr><td class="code"><pre><span class="line"><span class="attr">menu:</span></span><br><span class="line">  <span class="string">首页:</span> <span class="string">/</span> <span class="string">||</span> <span class="string">fas</span> <span class="string">fa-home</span></span><br><span class="line">  <span class="string">文章:</span></span><br><span class="line">    <span class="string">分类:</span> <span class="string">/categories/</span> <span class="string">||</span> <span class="string">fas</span> <span class="string">fa-folder-open</span></span><br><span class="line">    <span class="string">标签:</span> <span class="string">/tags/</span> <span class="string">||</span> <span class="string">fas</span> <span class="string">fa-tags</span></span><br><span class="line">    <span class="string">归档:</span> <span class="string">/archives/</span> <span class="string">||</span> <span class="string">fas</span> <span class="string">fa-archive</span></span><br><span class="line">  <span class="string">关于:</span> <span class="string">/about/</span> <span class="string">||</span> <span class="string">fas</span> <span class="string">fa-user</span></span><br></pre></td></tr></table></figure>
 
-<h2 id="部署-Hexo"><a href="#部署-Hexo" class="headerlink" title="部署 Hexo"></a>部署 Hexo</h2><h3 id="安装"><a href="#安装" class="headerlink" title="安装"></a>安装</h3><ul>
-<li>CMD 执行全局安装</li>
-</ul>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">npm install -g hexo-cli hexo</span><br></pre></td></tr></table></figure>
+<p>格式是 <code>名称: 路径 || 图标</code>。图标用的是 Font Awesome，主题从 CDN 引入，离线环境要自己换本地文件。</p>
+<h3 id="首页与侧边栏"><a href="#首页与侧边栏" class="headerlink" title="首页与侧边栏"></a>首页与侧边栏</h3><figure class="highlight yaml"><table><tr><td class="code"><pre><span class="line"><span class="attr">avatar:</span></span><br><span class="line">  <span class="attr">img:</span> <span class="string">/img/avatar.png</span></span><br><span class="line">  <span class="attr">effect:</span> <span class="literal">true</span></span><br><span class="line"></span><br><span class="line"><span class="attr">index_img:</span> <span class="string">/img/banner.jpg</span></span><br><span class="line"><span class="attr">aside:</span></span><br><span class="line">  <span class="attr">enable:</span> <span class="literal">true</span></span><br><span class="line">  <span class="attr">display:</span></span><br><span class="line">    <span class="attr">archive:</span> <span class="literal">true</span></span><br><span class="line">    <span class="attr">tag:</span> <span class="literal">true</span></span><br><span class="line">    <span class="attr">category:</span> <span class="literal">true</span></span><br></pre></td></tr></table></figure>
 
-<ul>
-<li>再存放目录 CMD 执行初始化</li>
-</ul>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">hexo init</span><br></pre></td></tr></table></figure>
+<p><code>aside.display</code> 只管主题自带的归档、标签、分类页。自己用 <code>hexo new page</code> 建的页面不走这里，要单独在该页 front-matter 写 <code>aside: false</code> 才能关掉侧边栏。</p>
+<h3 id="代码高亮"><a href="#代码高亮" class="headerlink" title="代码高亮"></a>代码高亮</h3><figure class="highlight yaml"><table><tr><td class="code"><pre><span class="line"><span class="attr">highlight_theme:</span> <span class="string">mac</span></span><br><span class="line"><span class="attr">highlight_copy:</span> <span class="literal">true</span></span><br><span class="line"><span class="attr">highlight_lang:</span> <span class="literal">true</span></span><br></pre></td></tr></table></figure>
 
-<ul>
-<li>测试是否成功</li>
-</ul>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">hexo s</span><br></pre></td></tr></table></figure>
+<p>Hexo 8 用自带的 highlight.js，主题里 <code>code_blocks</code> 那段不要和站点配置里的 <code>syntax_highlighter</code> 打架，两边只能启用一套。</p>
+<h3 id="搜索"><a href="#搜索" class="headerlink" title="搜索"></a>搜索</h3><p>主题内置本地搜索，但需要配套插件生成索引：</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">npm install hexo-generator-searchdb --save</span><br></pre></td></tr></table></figure>
 
-<h2 id="主题-Butterfly"><a href="#主题-Butterfly" class="headerlink" title="主题 Butterfly"></a>主题 Butterfly</h2><h3 id="模块"><a href="#模块" class="headerlink" title="模块"></a>模块</h3><ul>
-<li>渲染器</li>
-</ul>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">npm install hexo-renderer-pug hexo-renderer-stylus --save</span><br></pre></td></tr></table></figure>
+<figure class="highlight yaml"><table><tr><td class="code"><pre><span class="line"><span class="attr">search:</span></span><br><span class="line">  <span class="attr">use:</span> <span class="string">local_search</span></span><br><span class="line">  <span class="attr">local_search:</span></span><br><span class="line">    <span class="attr">preload:</span> <span class="literal">false</span></span><br><span class="line">    <span class="attr">top_n_per_article:</span> <span class="number">1</span></span><br></pre></td></tr></table></figure>
 
-<ul>
-<li>本地搜索</li>
-</ul>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">npm install hexo-generator-searchdb --save</span><br></pre></td></tr></table></figure>
+<p><code>preload</code> 设为 true 会在页面加载时就把整个索引读进来，文章多了首屏会明显变慢。宁可点开搜索再加载。</p>
+<h3 id="字数统计"><a href="#字数统计" class="headerlink" title="字数统计"></a>字数统计</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">npm install hexo-wordcount --save</span><br></pre></td></tr></table></figure>
 
-<ul>
-<li>部署模块</li>
-</ul>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">npm install hexo-deployer-git --save</span><br></pre></td></tr></table></figure>
+<figure class="highlight yaml"><table><tr><td class="code"><pre><span class="line"><span class="attr">wordcount:</span></span><br><span class="line">  <span class="attr">enable:</span> <span class="literal">true</span></span><br></pre></td></tr></table></figure>
 
+<h3 id="页脚与自定义"><a href="#页脚与自定义" class="headerlink" title="页脚与自定义"></a>页脚与自定义</h3><figure class="highlight yaml"><table><tr><td class="code"><pre><span class="line"><span class="attr">footer:</span></span><br><span class="line">  <span class="attr">owner:</span></span><br><span class="line">    <span class="attr">enable:</span> <span class="literal">true</span></span><br><span class="line">    <span class="attr">since:</span> <span class="number">2025</span></span><br><span class="line">  <span class="attr">custom_text:</span> <span class="string">&lt;你的自定义</span> <span class="string">HTML&gt;</span></span><br></pre></td></tr></table></figure>
+
+<p><code>custom_text</code> 支持 HTML，运行计时、备案号这类内容都放这里。</p>
+<h2 id="建独立页面"><a href="#建独立页面" class="headerlink" title="建独立页面"></a>建独立页面</h2><p>分类、标签、关于页都不是文章，用 page 生成：</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">hexo new page tags</span><br><span class="line">hexo new page categories</span><br><span class="line">hexo new page about</span><br></pre></td></tr></table></figure>
+
+<p>然后在 <code>source/tags/index.md</code> 的 front-matter 里指定类型：</p>
+<figure class="highlight yaml"><table><tr><td class="code"><pre><span class="line"><span class="meta">---</span></span><br><span class="line"><span class="attr">title:</span> <span class="string">标签</span></span><br><span class="line"><span class="attr">date:</span> <span class="number">2025-01-01 00:00:00</span></span><br><span class="line"><span class="attr">type:</span> <span class="string">tags</span></span><br><span class="line"><span class="attr">comments:</span> <span class="literal">false</span></span><br><span class="line"><span class="meta">---</span></span><br></pre></td></tr></table></figure>
+
+<p>分类页把 <code>type</code> 改成 <code>categories</code>。关于页不用 type，正常写内容即可，需要关侧边栏就加 <code>aside: false</code>。</p>
+<p><code>type</code> 写错或者漏写，页面会是空白，这是最常见的建页失败原因。</p>
+<h2 id="写文章"><a href="#写文章" class="headerlink" title="写文章"></a>写文章</h2><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">hexo new post 我的第一篇文章</span><br></pre></td></tr></table></figure>
+
+<p>生成的 md 在 <code>source/_posts</code>，front-matter 常用字段：</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>title</code></td>
+<td>标题</td>
+</tr>
+<tr>
+<td><code>date</code></td>
+<td>发布日期，决定排序</td>
+</tr>
+<tr>
+<td><code>updated</code></td>
+<td>更新时间，可手写</td>
+</tr>
+<tr>
+<td><code>tags</code></td>
+<td>标签，数组或单个字符串</td>
+</tr>
+<tr>
+<td><code>categories</code></td>
+<td>分类，多层用数组嵌套</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>摘要，影响列表页和搜索</td>
+</tr>
+<tr>
+<td><code>cover</code></td>
+<td>封面图</td>
+</tr>
+<tr>
+<td><code>top</code></td>
+<td>置顶权重</td>
+</tr>
+<tr>
+<td><code>comments</code></td>
+<td>是否开评论</td>
+</tr>
+</tbody></table>
+<p>图片有两种放法。开了 <code>post_asset_folder: true</code>，文章和同名文件夹一起生成，md 里用相对路径引用；不开就统一放 <code>source/img</code>，用 <code>/img/xxx.png</code> 引用。前者便于整篇迁移，后者便于复用。</p>
+<p>用 Typora 写作的话，把图片设置改成「复制到指定路径 .&#x2F;${filename}」，和 <code>post_asset_folder</code> 正好对应。</p>
+<h2 id="部署到-GitHub-Pages"><a href="#部署到-GitHub-Pages" class="headerlink" title="部署到 GitHub Pages"></a>部署到 GitHub Pages</h2><h3 id="建仓库"><a href="#建仓库" class="headerlink" title="建仓库"></a>建仓库</h3><p>仓库名必须是 <code>&lt;用户名&gt;.github.io</code>，这是 GitHub 的用户主页仓库，推送后自动发布，不需要额外的构建配置。</p>
+<h3 id="装配部署插件"><a href="#装配部署插件" class="headerlink" title="装配部署插件"></a>装配部署插件</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">npm install hexo-deployer-git --save</span><br></pre></td></tr></table></figure>
+
+<p><code>_config.yml</code> 末尾：</p>
+<figure class="highlight yaml"><table><tr><td class="code"><pre><span class="line"><span class="attr">deploy:</span></span><br><span class="line">  <span class="attr">type:</span> <span class="string">git</span></span><br><span class="line">  <span class="attr">repo:</span> <span class="string">https://github.com/&lt;用户名&gt;/&lt;用户名&gt;.github.io.git</span></span><br><span class="line">  <span class="attr">branch:</span> <span class="string">main</span></span><br></pre></td></tr></table></figure>
+
+<p>分支名要和仓库默认分支一致，老仓库可能是 master，写错会推到一个没人看的分支上，表现为部署成功但页面没变。</p>
+<h3 id="发布"><a href="#发布" class="headerlink" title="发布"></a>发布</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">hexo clean</span><br><span class="line">hexo generate</span><br><span class="line">hexo deploy</span><br></pre></td></tr></table></figure>
+
+<p>三条可以连写成 <code>hexo clean &amp;&amp; hexo g &amp;&amp; hexo d</code>。<code>clean</code> 不是可选项，改过配置和主题后不清缓存，经常出现改了没生效的假象。</p>
+<p>第一次推送会要求登录。GitHub 已经不支持密码验证，用 Personal Access Token 当密码，或者配好 SSH 再把 repo 写成 <code>git@github.com:...</code>。</p>
+<h3 id="自定义域名"><a href="#自定义域名" class="headerlink" title="自定义域名"></a>自定义域名</h3><ol>
+<li><p>在 <code>source</code> 下放一个名为 <code>CNAME</code> 的文件，内容只有一行域名，不要带 http 和斜杠。放在 source 里，每次生成都会带上；放在 public 里，下次 clean 就没了。</p>
+</li>
+<li><p>DNS 加四条 A 记录，指向 185.199.108.153、185.199.109.153、185.199.110.153、185.199.111.153。</p>
+</li>
+<li><p>加一条 CNAME 记录，主机记录 www，指向 <code>&lt;用户名&gt;.github.io</code>。</p>
+</li>
+<li><p>仓库设置里勾上 Enforce HTTPS，证书签发要等几分钟到几小时。</p>
+</li>
+</ol>
+<p>GitHub Pages 默认走 Jekyll 预处理，遇到以下划线开头的目录会直接忽略。主题资源一般不涉及，但自己放了 <code>_xxx</code> 目录时，在 source 里加一个空的 <code>.nojekyll</code> 文件关掉它。</p>
+<h2 id="常见问题"><a href="#常见问题" class="headerlink" title="常见问题"></a>常见问题</h2><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>原因</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>页面没有样式，纯文字</td>
+<td>没装 pug、stylus 渲染器，或 <code>theme</code> 没写对</td>
+<td>补装渲染器，确认 <code>_config.yml</code> 里 <code>theme: butterfly</code></td>
+</tr>
+<tr>
+<td>本地正常，部署后样式全丢</td>
+<td><code>url</code> 配置错误，或子目录部署没写 <code>root</code></td>
+<td>改 <code>url</code>，子目录项目补 <code>root: /子路径/</code></td>
+</tr>
+<tr>
+<td>改了配置没反应</td>
+<td>缓存</td>
+<td><code>hexo clean</code> 后重新生成</td>
+</tr>
+<tr>
+<td>文章 404</td>
+<td>permalink 改过，旧链接失效</td>
+<td>恢复旧格式，或做跳转</td>
+</tr>
+<tr>
+<td>分类、标签页空白</td>
+<td>front-matter 的 <code>type</code> 漏写或拼错</td>
+<td>改成 <code>tags</code> 或 <code>categories</code></td>
+</tr>
+<tr>
+<td>图片不显示</td>
+<td>路径写法与 <code>post_asset_folder</code> 不匹配</td>
+<td>统一成一种：相对路径或 <code>/img</code> 绝对路径</td>
+</tr>
+<tr>
+<td>CNAME 每次部署后消失</td>
+<td>文件放在 public 而不是 source</td>
+<td>移到 <code>source/CNAME</code></td>
+</tr>
+<tr>
+<td>部署成功但线上没变化</td>
+<td>分支写错，或 CDN 缓存</td>
+<td>核对分支，强制刷新，等缓存过期</td>
+</tr>
+<tr>
+<td><code>hexo</code> 命令报错</td>
+<td>Node 版本低于 20.19</td>
+<td>升级 Node</td>
+</tr>
+<tr>
+<td>本地打开很慢</td>
+<td>字体、图标、图床走外网 CDN</td>
+<td>换本地资源或国内镜像，封面图压缩</td>
+</tr>
+</tbody></table>
+<h2 id="日常节奏"><a href="#日常节奏" class="headerlink" title="日常节奏"></a>日常节奏</h2><p>写文章、<code>hexo s</code> 预览、<code>hexo clean &amp;&amp; hexo g &amp;&amp; hexo d</code> 发布，三步循环。</p>
+<p>源码用 Git 单独管一份，不要只存在本地。<code>source</code>、两份 <code>_config.yml</code>、<code>package.json</code> 是全部资产，<code>node_modules</code>、<code>public</code>、<code>.deploy_git</code> 不用提交。换电脑时拉下来 <code>npm install</code> 就能继续写。</p>
+<p>主题升级前，先备份 <code>_config.butterfly.yml</code> 和自己改过的主题文件，再拉新版本。直接覆盖 <code>themes/butterfly</code> 会丢掉所有手工修改。</p>
 ]]></content>
       <categories>
         <category>博客</category>
@@ -98,23 +327,285 @@
       </tags>
   </entry>
   <entry>
-    <title>NERT 三菱传输软件与修复工具</title>
+    <title>三菱系统传输软件与修复</title>
     <url>/posts/NERT.html</url>
     <content><![CDATA[<blockquote>
 <p>NERT 三菱CNC系统程序传输电脑端传输软件修复工具</p>
 </blockquote>
 <p><img src="https://pic1.imgdb.cn/i/034qgTyzcuLDgCmz6ywuHb.webp"></p>
-<h2 id="下载"><a href="#下载" class="headerlink" title="下载"></a>下载</h2><ul>
+<h1 id="三菱-CNC-以太网传输设置与故障排查"><a href="#三菱-CNC-以太网传输设置与故障排查" class="headerlink" title="三菱 CNC 以太网传输设置与故障排查"></a>三菱 CNC 以太网传输设置与故障排查</h1><p>适用 M70、M700、M80、M800 系列。以太网只解决一件事：把加工程序从电脑送到 NC 内存，或者从 NC 取回来。两条路可选，NC Explorer 或 FTP，选一条走通即可，不必都配。</p>
+<p>参数编号随系列和软件版本会有偏移，动手前先按随机床附带的参数表核对，并拍照记录原值。</p>
+<h2 id="资源下载"><a href="#资源下载" class="headerlink" title="资源下载"></a>资源下载</h2><ul>
 <li><a href="https://hungdao.lanzoum.com/b0ra5iwdg">蓝奏云</a> - 密码：1234</li>
 </ul>
-<h2 id="功能"><a href="#功能" class="headerlink" title="功能"></a>功能</h2><ul>
-<li>自动修复各项异常问题</li>
+<h2 id="两条路怎么选"><a href="#两条路怎么选" class="headerlink" title="两条路怎么选"></a>两条路怎么选</h2><table>
+<thead>
+<tr>
+<th>方式</th>
+<th>电脑侧要装什么</th>
+<th>优点</th>
+<th>局限</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>NC Explorer</td>
+<td>三菱远程传输软件</td>
+<td>装完即用，资源管理器里像打开文件夹一样拖文件</td>
+<td>对电脑系统环境敏感，非正版系统或改过资源管理器的机器上容易不出机床</td>
+</tr>
+<tr>
+<td>FTP</td>
+<td>FileZilla Server 一类服务端</td>
+<td>兼容性强，走标准协议，传输完整性有保障</td>
+<td>配置步骤多，NC 参数和电脑服务端要逐项对上</td>
+</tr>
+</tbody></table>
+<p>日常用 NC Explorer，出问题临时改 FTP，是车间里比较稳的组合。FTP 作为备用方案的价值在于：NC Explorer 那台电脑怎么都连不上时，换 FTP 往往能通。</p>
+<h2 id="硬件与-IP-规划"><a href="#硬件与-IP-规划" class="headerlink" title="硬件与 IP 规划"></a>硬件与 IP 规划</h2><ul>
+<li><p>NC 的网口在控制单元上，M80 常用 LAN1。插哪个口，参数里的通信口编号就要对应哪个口。</p>
+</li>
+<li><p>直连电脑时，网线用交叉线，或者两端网口都支持自动翻转。经过交换机时用普通直通线。</p>
+</li>
+<li><p>NC 和电脑必须在同一网段，前三组数字相同，最后一组不同。常见做法是 NC 设 192.168.1.10，电脑设 192.168.1.100，掩码都是 255.255.255.0。</p>
+</li>
+<li><p>车间里机床多了，给每台 NC 编一张 IP 表贴在电柜门上，避免撞号。IP 冲突的表现是网络时通时断，最难查。</p>
+</li>
+<li><p>电脑如果同时连着办公网和机床网，两个网卡各自设固定 IP，不要都给默认网关，否则流量会走错网卡。</p>
+</li>
+<li><p>不要为了远程看图方便，把 NC 直接映射到公网。需要远程时走 VPN，这条没有例外。</p>
+</li>
 </ul>
-<h2 id="说明"><a href="#说明" class="headerlink" title="说明"></a>说明</h2><ul>
-<li>NERT全称“NC Explorer Repair Tool”，是 NC Explorer 程序运行错误的修复工具</li>
-<li>本程序运行时如出现安全软件提示病毒或损坏计算机等内容，请忽略此类提示或将程序赋予白名单，程序不存在任何病毒与损坏计算机等操作</li>
-<li>可修复的内容包括由文件丢失、自动启动配置错误、权限不足导致的程序传输功能无法正常使用问题，运行时程序会读取系统注册表、操作注册表、创建快捷方式、复制文件、设置自启动项等操作</li>
-<li>在此声明程序仅供参考学习，不会收取任何费用，使用中出现任何问题作者概不负责</li>
+<h2 id="NC-侧参数"><a href="#NC-侧参数" class="headerlink" title="NC 侧参数"></a>NC 侧参数</h2><p>一组以 #1925 开头的参数控制以太网本身。</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>内容</th>
+<th>设定建议</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>#1925</td>
+<td>以太网启动与停止</td>
+<td>1 启动，0 停止</td>
+</tr>
+<tr>
+<td>#1926</td>
+<td>NC 侧 IP 地址</td>
+<td>与电脑同网段</td>
+</tr>
+<tr>
+<td>#1927</td>
+<td>NC 侧子网掩码</td>
+<td>255.255.255.0</td>
+</tr>
+<tr>
+<td>#1928</td>
+<td>网关</td>
+<td>跨网段才需要，单机直连可留空或填同网段地址</td>
+</tr>
+<tr>
+<td>#1929</td>
+<td>通信口编号</td>
+<td>对应实际插线的 LAN 口</td>
+</tr>
+<tr>
+<td>#1930</td>
+<td>计算机侧 IP 地址</td>
+<td>FTP 方案填服务器地址</td>
+</tr>
+<tr>
+<td>#1931</td>
+<td>计算机端口编号</td>
+<td>默认 21</td>
+</tr>
+<tr>
+<td>#1934</td>
+<td>HMI 侧 IP 地址</td>
+<td>有显示单元联网时填</td>
+</tr>
+<tr>
+<td>#1935</td>
+<td>HMI 子网掩码</td>
+<td>同上</td>
+</tr>
+</tbody></table>
+<p>走 FTP 时再加一组。</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>内容</th>
+<th>设定建议</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>#9705</td>
+<td>通信中断超时</td>
+<td>10 秒，网络慢可加大</td>
+</tr>
+<tr>
+<td>#9706</td>
+<td>主机号</td>
+<td>1 到 4，与 #9711 到 #9715 那一组编号对应</td>
+</tr>
+<tr>
+<td>#9711</td>
+<td>FTP 服务器 IP</td>
+<td>电脑的 IP</td>
+</tr>
+<tr>
+<td>#9712</td>
+<td>用户名</td>
+<td>与电脑侧账号一致</td>
+</tr>
+<tr>
+<td>#9713</td>
+<td>密码</td>
+<td>与电脑侧一致</td>
+</tr>
+<tr>
+<td>#9714</td>
+<td>主机路径</td>
+<td>根目录写斜杠，或写共享目录名</td>
+</tr>
+<tr>
+<td>#9715</td>
+<td>主机类型</td>
+<td>0 自动判别，一般不用改</td>
+</tr>
+</tbody></table>
+<p>参数改完断电重启，多数网络参数只在开机时加载。改完先别急着开软件，先在电脑上 ping 一下 NC 的 IP，通了再往下走。</p>
+<h2 id="电脑侧：NC-Explorer-方案"><a href="#电脑侧：NC-Explorer-方案" class="headerlink" title="电脑侧：NC Explorer 方案"></a>电脑侧：NC Explorer 方案</h2><ol>
+<li><p>装 NC Explorer，安装时按默认选项走完，重启电脑。</p>
+</li>
+<li><p>关掉杀毒软件和防火墙，或者在防火墙里放行这个程序。传输失败里很大一部分是防火墙拦的。</p>
+</li>
+<li><p>打开软件，添加机床，填 NC 的 IP 和一个看得懂的名字，比如 M80-01。</p>
+</li>
+<li><p>连接成功后，资源管理器里会出现这台机床的节点，展开是 NC 内存里的程序列表。</p>
+</li>
+<li><p>从电脑拖文件进去就是上传，从列表拖出来就是下载。传完在 NC 上刷新列表核对程序号和字符数。</p>
+</li>
+</ol>
+<p>连不上时先怀疑两件事：一是防火墙，二是这台电脑的系统环境。改过资源管理器设置、装了大量国产安全软件的机器，NC Explorer 出不来机床很常见</p>
+<h2 id="电脑侧：FTP-方案"><a href="#电脑侧：FTP-方案" class="headerlink" title="电脑侧：FTP 方案"></a>电脑侧：FTP 方案</h2><p>电脑当服务器，NC 当客户端，所以电脑上要装服务端软件。</p>
+<ol>
+<li><p>网卡设固定 IP，与 NC 同网段。</p>
+</li>
+<li><p>装 FileZilla Server，安装过程按默认走，不改端口。</p>
+</li>
+<li><p>打开管理界面，连接本机服务，看到已登录字样说明服务在跑。</p>
+</li>
+<li><p>新建用户，比如 cnc，设密码，勾选启用账号。</p>
+</li>
+<li><p>给这个用户添加共享目录，比如 C 盘下建一个 CNC 文件夹，权限勾上读写。</p>
+</li>
+<li><p>端口保持 21。如果电脑上有防火墙，放行 21 端口，同时放行被动模式用的端口段，否则 NC 能登录、列不出目录。</p>
+</li>
+<li><p>任务管理器里确认 FileZilla Server 的后台服务在运行，软件界面关了不影响服务，但服务停了就什么都传不了。</p>
+</li>
+</ol>
+<p>FTP 的账号、密码、路径、IP 四项，与 NC 侧 #9711 到 #9714 必须一字不差。密码里的特殊符号容易在输入时出错，先用简单的字母数字试通，之后再改复杂。</p>
+<h2 id="传输操作"><a href="#传输操作" class="headerlink" title="传输操作"></a>传输操作</h2><ol>
+<li><p>NC 上电，进入维护画面的 I&#x2F;O 界面。</p>
+</li>
+<li><p>装置选择，选以太网。</p>
+</li>
+<li><p>点目录，再点读入一览表，能看到电脑共享目录里的文件，说明链路和权限都通了。</p>
+</li>
+<li><p>选中要传的程序，把接受装置设为内存。</p>
+</li>
+<li><p>按发送 A→B，程序进入 NC 内存。</p>
+</li>
+<li><p>传完用比较 A→B 对一次数据，或者看字符数是否与电脑上一致。</p>
+</li>
+<li><p>进程序画面确认程序号、开头结尾的百分号完整，先空运行再加工。</p>
+</li>
+</ol>
+<p>目录列表是空的但网络是通的，问题一定在共享目录或权限，不在网络。</p>
+<h2 id="故障排查"><a href="#故障排查" class="headerlink" title="故障排查"></a>故障排查</h2><p>先分层，别一上来就改参数。网络层不通和参数不对，处理方式完全不同。</p>
+<table>
+<thead>
+<tr>
+<th>现象</th>
+<th>先查什么</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ping 不通</td>
+<td>网线、网口灯、IP 是否同网段、#1925 是否启动</td>
+<td>换线换口，改 IP，把 #1925 设为 1 后重启</td>
+</tr>
+<tr>
+<td>ping 通，NC Explorer 里没有机床</td>
+<td>防火墙、软件是否装好</td>
+<td>关防火墙重试，仍不行改走 FTP</td>
+</tr>
+<tr>
+<td>NC Explorer 能连，目录是空的</td>
+<td>共享路径、目录权限</td>
+<td>重新指定共享目录，勾上读写</td>
+</tr>
+<tr>
+<td>FTP 报 530 登录失败</td>
+<td>用户名密码、账号是否启用</td>
+<td>逐字核对 #9712、#9713，先改简单密码试</td>
+</tr>
+<tr>
+<td>FTP 能登录，列目录卡住或报 425</td>
+<td>被动模式端口未放行、防火墙</td>
+<td>放行被动端口段，或临时关防火墙验证</td>
+</tr>
+<tr>
+<td>列表有文件，传不进内存</td>
+<td>内存满、程序号重复、文件名过长</td>
+<td>删旧程序，改程序号，文件名用短名</td>
+</tr>
+<tr>
+<td>传到一半断</td>
+<td>网线或交换机不稳、超时太短、程序超出内存</td>
+<td>换线换口，#9705 加大，大程序改走存储卡</td>
+</tr>
+<tr>
+<td>传完程序开头结尾不对、行号丢失</td>
+<td>电脑端编辑器改了格式</td>
+<td>用原始文件重传，编辑器关掉自动格式化</td>
+</tr>
+<tr>
+<td>网络时通时断</td>
+<td>IP 冲突、与办公网混用 DHCP、交换机供电不足</td>
+<td>查 IP 表，机床网独立，换工业交换机</td>
+</tr>
+</tbody></table>
+<p>常用的几条命令，在电脑的命令行里直接敲：</p>
+<ul>
+<li><p>ipconfig，看本机 IP 和网段是否与 NC 一致。</p>
+</li>
+<li><p>ping 192.168.1.10，先单次，再 ping -t 看是否丢包。丢包说明物理层有问题，不是参数问题。</p>
+</li>
+<li><p>arp -a，看 NC 的 IP 对应的 MAC 是否正常，出现重复 MAC 基本就是 IP 冲突。</p>
+</li>
+<li><p>telnet 192.168.1.10 21，能连上说明 FTP 端口通，连不上是服务或防火墙。</p>
+</li>
+<li><p>ftp 192.168.1.10，用命令行登录一次，能登录能列目录，说明服务端没问题，问题在 NC 侧参数。</p>
+</li>
+</ul>
+<p>这套顺序的意义在于：命令行能通而 NC 传不了，就只剩 NC 参数和程序格式两个方向，不用再怀疑网络。</p>
+<h2 id="现场维护"><a href="#现场维护" class="headerlink" title="现场维护"></a>现场维护</h2><ul>
+<li><p>每台机床的 IP、掩码、网关、FTP 账号记在设备档案里，换电脑时直接照抄。</p>
+</li>
+<li><p>机床网络与办公网络分开，不要共用一台路由器做 DHCP，NC 必须固定 IP。</p>
+</li>
+<li><p>交换机用工业级的，放在电柜内，避免和变频器、伺服动力线同槽走线。</p>
+</li>
+<li><p>加工程序在电脑上留一份版本记录，NC 内存里的程序随时可能被覆盖或删除。</p>
+</li>
+<li><p>传参数、恢复备份这类操作放在停机时段，加工中不要动网络和存储。</p>
+</li>
+<li><p>远程访问一律走 VPN，不要把 21 端口直接映射到公网，NC 没有任何防护能力，暴露即等于交出去。</p>
+</li>
 </ul>
 ]]></content>
       <categories>
