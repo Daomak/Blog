@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>DaoNCLink · Windows 本地 CNC 连接客户端</title>
+<meta name="description" content="DaoNCLink 是面向车间的 Windows 本地 CNC 连接客户端，系统层按驱动库抽象，支持多系统数控接入，在一台电脑上管理工作台、多机床连接、坐标监控与程序传输。" />
+<link rel="icon" type="image/png" href="logo.png" />
+<meta name="theme-color" content="#0b1220" />
+<style>
+  :root {
+    --bg: #eef3f9;
+    --card: #ffffff;
+    --text: #172033;
+    --dim: #64748b;
+    --faint: #8a97a8;
+    --line: #e2e8f0;
+    --line-soft: #edf1f6;
+    --accent: #2563eb;
+    --accent-hover: #1d4ed8;
+    --accent-soft: #dbeafe;
+    --accent-wash: #eff6ff;
+    --ink: #0b1220;
+    --ink-2: #111c30;
+    --cyan: #38bdf8;
+    --ok: #15803d;
+    --warn: #b45309;
+    --radius: 14px;
+    --radius-lg: 18px;
+    --shadow: 0 18px 40px -26px rgba(15, 23, 42, 0.35);
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+    font-size: 15px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  .wrap { width: 100%; max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- 顶部导航 ---------- */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(238, 243, 249, 0.86);
+    backdrop-filter: saturate(180%) blur(12px);
+    border-bottom: 1px solid rgba(226, 232, 240, 0.9);
+  }
+
+  .nav {
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .brand { display: flex; align-items: center; gap: 10px; }
+
+  .brand img {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    display: block;
+    box-shadow: 0 6px 14px -8px rgba(11, 18, 32, 0.7);
+  }
+
+  .brand-name { font-size: 16px; font-weight: 700; letter-spacing: 0.2px; }
+
+  .nav-links { display: flex; align-items: center; gap: 26px; }
+
+  .nav-links a { font-size: 14px; color: var(--dim); transition: color 0.2s; }
+
+  .nav-links a:hover { color: var(--text); }
+
+  .nav-links a.ghost-link { color: var(--text); font-weight: 600; }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: 62px 0 58px; }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.02fr 1fr;
+    gap: 56px;
+    align-items: center;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--accent-wash);
+    border: 1px solid var(--accent-soft);
+    color: var(--accent-hover);
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+
+  .badge .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  h1 {
+    margin: 18px 0 16px;
+    font-size: 42px;
+    line-height: 1.32;
+    letter-spacing: -0.5px;
+    font-weight: 700;
+  }
+
+  .grad {
+    background: linear-gradient(96deg, var(--accent) 10%, #0ea5e9 90%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .hero-sub { margin: 0; color: var(--dim); font-size: 15.5px; max-width: 30em; }
+
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 20px;
+    border-radius: 11px;
+    border: 1px solid transparent;
+    font-size: 14.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.18s, box-shadow 0.18s, background 0.18s, border-color 0.18s;
+  }
+
+  .btn-primary {
+    color: #fff;
+    background: linear-gradient(120deg, var(--accent), #3b82f6);
+    box-shadow: 0 12px 24px -14px rgba(37, 99, 235, 0.9);
+  }
+
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 18px 30px -16px rgba(37, 99, 235, 0.95); }
+
+  .btn-ghost { color: var(--text); background: #fff; border-color: var(--line); }
+
+  .btn-ghost:hover { border-color: #c9d5e4; background: #fbfdff; }
+
+  .hero-note { margin-top: 18px; font-size: 12.5px; color: var(--faint); }
+
+  /* ---------- 应用窗口示意 ---------- */
+  .mock {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+
+  .mock-bar {
+    height: 36px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 0 14px;
+    border-bottom: 1px solid var(--line-soft);
+    background: #fbfcfe;
+  }
+
+  .mock-bar i { width: 9px; height: 9px; border-radius: 50%; display: block; }
+  .mock-bar i:nth-child(1) { background: #f87171; }
+  .mock-bar i:nth-child(2) { background: #fbbf24; }
+  .mock-bar i:nth-child(3) { background: #34d399; }
+  .mock-bar .title { margin-left: 8px; font-size: 11.5px; color: var(--faint); }
+
+  .mock-body { display: grid; grid-template-columns: 152px minmax(0, 1fr); }
+
+  .mock-side {
+    padding: 14px 10px;
+    color: #dbe7f5;
+    background:
+      radial-gradient(circle at 18% 0%, rgba(56, 189, 248, 0.16), transparent 34%),
+      linear-gradient(168deg, #111c30 0%, #0b1220 58%, #08111d 100%);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .mock-brand {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 2px 8px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #eaf2fb;
+  }
+
+  .mock-brand img { width: 18px; height: 18px; border-radius: 5px; }
+
+  .mock-item {
+    padding: 6px 9px;
+    border-radius: 7px;
+    font-size: 11.5px;
+    color: #9fb3cc;
+  }
+
+  .mock-item.on { background: rgba(56, 145, 246, 0.18); color: #eaf2fb; }
+
+  .mock-side .foot {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px;
+    font-size: 10.5px;
+    color: #7f95af;
+  }
+
+  .mock-side .foot .ok { width: 6px; height: 6px; border-radius: 50%; background: #34d399; }
+
+  .mock-main { padding: 12px 14px 16px; background: #fff; }
+
+  .mock-tools { display: flex; gap: 6px; margin-bottom: 12px; }
+
+  .chip {
+    padding: 4px 9px;
+    border-radius: 6px;
+    font-size: 10.5px;
+    border: 1px solid var(--line);
+    color: var(--dim);
+    background: #fff;
+    white-space: nowrap;
+  }
+
+  .chip.solid { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+
+  .mock-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--text);
+    font-weight: 600;
+    padding: 5px 0 7px;
+  }
+
+  .mock-group span.count { color: var(--faint); font-weight: 400; }
+
+  .row {
+    display: grid;
+    grid-template-columns: 1.45fr 0.5fr 0.75fr 0.95fr;
+    gap: 6px;
+    align-items: center;
+    padding: 7px 6px;
+    border-radius: 6px;
+    font-size: 10.5px;
+    color: var(--dim);
+    white-space: nowrap;
+  }
+
+  .row:nth-child(odd) { background: #fafcff; }
+
+  .row .ip { color: var(--text); font-weight: 600; }
+
+  .state { display: inline-flex; align-items: center; gap: 4px; }
+
+  .state i { width: 5px; height: 5px; border-radius: 50%; display: block; }
+
+  .state.ok i { background: var(--ok); }
+  .state.wait i { background: #d97706; }
+  .state.off i { background: #b6c1d0; }
+
+  .coord {
+    margin-top: 12px;
+    border: 1px solid var(--line-soft);
+    border-radius: 9px;
+    padding: 9px 11px;
+    background: #fbfdff;
+  }
+
+  .coord .hd {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10.5px;
+    color: var(--faint);
+    margin-bottom: 7px;
+  }
+
+  .coord .vals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+
+  .coord .vals div { font-size: 10.5px; color: var(--dim); }
+
+  .coord .vals b {
+    display: block;
+    font-family: "Cascadia Mono", Consolas, monospace;
+    font-size: 12px;
+    color: var(--text);
+    font-weight: 600;
+    margin-top: 2px;
+  }
+
+  /* ---------- 通用区块 ---------- */
+  section { padding: 66px 0; }
+
+  .sec-head { max-width: 640px; margin-bottom: 34px; }
+
+  .kicker {
+    font-size: 12px;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  h2 { margin: 10px 0 12px; font-size: 28px; line-height: 1.4; letter-spacing: -0.3px; }
+
+  .sec-head p { margin: 0; color: var(--dim); }
+
+  /* ---------- 能力 ---------- */
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px 22px 24px;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+  }
+
+  .card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: #d8e2ee; }
+
+  .icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    background: var(--accent-wash);
+    color: var(--accent);
+    margin-bottom: 14px;
+  }
+
+  .card h3 { margin: 0 0 8px; font-size: 16px; }
+
+  .card p { margin: 0; font-size: 13.6px; color: var(--dim); line-height: 1.75; }
+
+  /* ---------- 链路 ---------- */
+  .tech { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+
+  .tech-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 48px; align-items: start; }
+
+  .stack { display: grid; gap: 10px; }
+
+  .layer {
+    display: grid;
+    grid-template-columns: 30px 1fr;
+    gap: 12px;
+    align-items: center;
+    padding: 13px 16px;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    background: #fbfdff;
+  }
+
+  .layer .idx {
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    display: grid;
+    place-items: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .layer b { font-size: 13.8px; display: block; }
+
+  .layer span { font-size: 12.4px; color: var(--faint); }
+
+  .layer.dark {
+    background: linear-gradient(140deg, #111c30, #0b1220);
+    border-color: #0b1220;
+    color: #eaf2fb;
+  }
+
+  .layer.dark b { color: #fff; }
+  .layer.dark span { color: #93a8c2; }
+  .layer.dark .idx { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13.4px; }
+
+  th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
+
+  th { font-size: 12px; color: var(--faint); font-weight: 600; letter-spacing: 0.3px; background: #f7fafd; }
+
+  td code {
+    font-family: "Cascadia Mono", Consolas, monospace;
+    font-size: 12.2px;
+    background: var(--line-soft);
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+
+  /* ---------- 原则 ---------- */
+  .rules { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+
+  .rule {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--accent);
+    border-radius: 10px;
+    padding: 16px 20px;
+  }
+
+  .rule b { font-size: 14.5px; }
+
+  .rule p { margin: 6px 0 0; font-size: 13.4px; color: var(--dim); }
+
+  /* ---------- 获取 ---------- */
+  .get { background: linear-gradient(160deg, #111c30 0%, #0b1220 62%, #08111d 100%); color: #e6eef8; }
+
+  .get .kicker { color: #7dd3fc; }
+  .get h2 { color: #fff; }
+  .get p { color: #a9bcd4; }
+
+  .get-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 44px; align-items: center; }
+
+  .get .btn-primary { background: linear-gradient(120deg, #2563eb, #38bdf8); }
+  .get .btn-ghost { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.18); color: #e6eef8; }
+  .get .btn-ghost:hover { background: rgba(255, 255, 255, 0.12); }
+
+  pre {
+    margin: 0;
+    padding: 18px 20px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    font-family: "Cascadia Mono", Consolas, monospace;
+    font-size: 12.4px;
+    line-height: 1.9;
+    color: #c6d5e6;
+    overflow-x: auto;
+  }
+
+  pre .dim { color: #7f95af; }
+
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+
+  .meta span {
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #a9bcd4;
+  }
+
+  /* ---------- 页脚 ---------- */
+  footer {
+    padding: 30px 0 40px;
+    background: #08111d;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    color: #7f95af;
+    font-size: 12.5px;
+  }
+
+  .foot-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; }
+
+  .foot-brand { display: flex; align-items: center; gap: 9px; color: #c6d5e6; }
+
+  .foot-brand img { width: 22px; height: 22px; border-radius: 6px; }
+
+  .foot-links { display: flex; gap: 18px; }
+  .foot-links a:hover { color: #e6eef8; }
+
+  /* ---------- 响应式 ---------- */
+  @media (max-width: 980px) {
+    .hero { padding: 46px 0 60px; }
+    .hero-grid { grid-template-columns: 1fr; gap: 34px; }
+    h1 { font-size: 34px; }
+    .grid { grid-template-columns: repeat(2, 1fr); }
+    .tech-grid, .get-grid { grid-template-columns: 1fr; gap: 32px; }
+    .rules { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 720px) {
+    .nav-links { gap: 16px; }
+    .grid { grid-template-columns: 1fr; }
+    h1 { font-size: 30px; }
+    h2 { font-size: 23px; }
+    .mock-body { grid-template-columns: 1fr; }
+    .mock-side { display: none; }
+    .row { grid-template-columns: 1.4fr 0.5fr 0.95fr; }
+    .row .sys { display: none; }
+  }
+
+  @media (max-width: 480px) {
+    .wrap { padding: 0 18px; }
+    h1 { font-size: 27px; }
+    h2 { font-size: 21px; }
+    .mock { padding: 14px 13px 12px; }
+    .mock-tools { gap: 5px; }
+    .chip { padding: 3px 7px; font-size: 10px; }
+    .row { font-size: 10.2px; gap: 4px; }
+    .hero-actions { gap: 10px; }
+    .hero-actions .btn { flex: 1 1 calc(50% - 5px); padding: 11px 10px; font-size: 13.5px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <img src="logo.png" alt="DaoNCLink" />
+      <span class="brand-name">DaoNCLink</span>
+    </a>
+    <nav class="nav-links">
+      <a href="https://github.com/Daomak/DaoNCLink" target="_blank" rel="noopener">GitHub 仓库</a>
+      <a class="ghost-link" href="https://www.daomak.com" target="_blank" rel="noopener">作者</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="badge"><span class="dot"></span> CNC 多系统 · 数据管理系统</span>
+      <h1>把车间里的机床，<br />收进<span class="grad">一个工作台</span></h1>
+      <p class="hero-sub">
+        DaoNCLink 直接连接机床数控系统，在一台电脑上管理多台机床：连上、分组、看坐标、传程序。
+        本地运行，不经过云端，IP 与设备档案留在你自己的机器里。
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://github.com/Daomak/DaoNCLink/releases" target="_blank" rel="noopener">Windows 版下载</a>
+        <a class="btn btn-ghost" href="https://github.com/Daomak/DaoNCLink/releases" target="_blank" rel="noopener">DLL 库下载</a>
+        <a class="btn btn-ghost" href="https://github.com/Daomak/DaoNCLink/releases" target="_blank" rel="noopener">Docker 版下载</a>
+      </div>
+    </div>
+
+    <div class="mock" aria-hidden="true">
+      <div class="mock-bar">
+        <i></i><i></i><i></i>
+        <span class="title">DaoNCLink</span>
+      </div>
+      <div class="mock-body">
+        <aside class="mock-side">
+          <div class="mock-brand"><img src="logo.png" alt="" />DaoNCLink</div>
+          <div class="mock-item on">工作台</div>
+          <div class="mock-item">设置</div>
+          <div class="mock-item">关于</div>
+          <div class="foot"><span class="ok"></span>DLL 已加载 · x64</div>
+        </aside>
+        <div class="mock-main">
+          <div class="mock-tools">
+            <span class="chip solid">添加设备</span>
+            <span class="chip">扫描网段</span>
+            <span class="chip">新建分组</span>
+          </div>
+          <div class="mock-group">一车间 <span class="count">3</span></div>
+          <div class="row">
+            <span class="ip">192.168.1.10</span>
+            <span class="num">01</span>
+            <span class="sys">三菱</span>
+            <span class="state ok"><i></i>已连接</span>
+          </div>
+          <div class="row">
+            <span class="ip">192.168.1.11</span>
+            <span class="num">02</span>
+            <span class="sys">三菱</span>
+            <span class="state wait"><i></i>连接中</span>
+          </div>
+          <div class="row">
+            <span class="ip">192.168.1.12</span>
+            <span class="num">03</span>
+            <span class="sys">三菱</span>
+            <span class="state off"><i></i>未连接</span>
+          </div>
+          <div class="coord">
+            <div class="hd"><span>坐标监控</span><span>700 ms 刷新</span></div>
+            <div class="vals">
+              <div>X<b>128.400</b></div>
+              <div>Y<b>-52.180</b></div>
+              <div>Z<b>310.005</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features" id="features">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Features</div>
+      <h2>连接、查看、传输，都在一个界面里</h2>
+      <p>不做大平台，只把车间里每天要用的那几件事做顺。</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7.5h.01M7 17h.01"/></svg>
+        </div>
+        <h3>多机床同时连接</h3>
+        <p>单进程最多 60 路并发连接，受三菱 Custom API 限制。CNC 编号 1 至 255，可自动分配，也可在设备档案里指定。</p>
+      </div>
+      <div class="card">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h6l2 2h10"/><path d="M3 7v11a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V9a1 1 0 0 0-1-1h-9"/></svg>
+        </div>
+        <h3>多级分组与网段扫描</h3>
+        <p>按车间、产线、班组分层组织设备，支持嵌套子分组。扫描 /24 到 /30 网段自动发现机床，结果可多选、批量连接与移动。</p>
+      </div>
+      <div class="card">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 3 3 4-6 6 9"/><path d="M3 21h18"/></svg>
+        </div>
+        <h3>坐标实时监控</h3>
+        <p>连接后每 700 ms 读取一次机械坐标、当前坐标与工件坐标，轴名与轴数从系统读取，单轴读取失败不影响其他轴。</p>
+      </div>
+      <div class="card">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h11l-2.5-2.5M20 17H9l2.5 2.5"/><path d="M15 7l2 2M9 17l-2-2"/></svg>
+        </div>
+        <h3>文件传输</h3>
+        <p>电脑到机床、机床到电脑，以及机床两个存储介质之间互传。CNC 路径按 <b>M01:\PRG\USER\1000.PRG</b> 的驱动器规则校验，目标已存在时不自动覆盖。</p>
+      </div>
+      <div class="card">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="17" cy="17" r="3"/></svg>
+        </div>
+        <h3>参数数值读写</h3>
+        <p>按 section、subsection 和轴号读取或写入双精度数值。写入要求输入 WRITE 确认并二次确认，避免误碰。</p>
+      </div>
+      <div class="card">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
+        </div>
+        <h3>绿色便携</h3>
+        <p>一个 EXE 加一份运行库目录即可运行，设备档案写在 EXE 同级的 data 目录，整个文件夹拷走就能换机器用。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tech" id="tech">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Architecture</div>
+      <h2>三层结构，各管一段</h2>
+      <p>前端只管界面，Rust 管设备与持久化，C DLL 只管和系统驱动库对话。任何一层出问题，定位范围都很小。</p>
+    </div>
+    <div class="tech-grid">
+      <div class="stack">
+        <div class="layer">
+          <span class="idx">01</span>
+          <div><b>Tauri 2 前端</b><span>原生 TypeScript，无框架，全量重渲染</span></div>
+        </div>
+        <div class="layer">
+          <span class="idx">02</span>
+          <div><b>Rust 设备层</b><span>连接、分组、扫描、持久化、开机自启</span></div>
+        </div>
+        <div class="layer">
+          <span class="idx">03</span>
+          <div><b>C ABI 封装 DLL</b><span>DaoNCLink64.dll / 86.dll，句柄为槽位编码</span></div>
+        </div>
+      </div>
+      <div>
+        <table>
+          <thead>
+            <tr><th>部分</th><th>实现</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>界面</td><td>Tauri 2 + Vite，原生 TypeScript DOM，无 React / Vue</td></tr>
+            <tr><td>设备管理</td><td><code>devices.rs</code> 维护设备、分组、扫描与连接状态，每台设备独立加锁</td></tr>
+            <tr><td>数据文件</td><td><code>data/devices.json</code>，相对 EXE 目录，兼容 v1 到 v3 结构</td></tr>
+            <tr><td>协议层</td><td>C 封装，按机床系统加载对应驱动库，句柄是“槽位 + 代数”编码，断开后编号可回收</td></tr>
+            <tr><td>权限</td><td>由网关与业务端负责，DLL 不承载账号、审计与白名单</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="principles">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Principles</div>
+      <h2>几条不打算改的原则</h2>
+      <p>车间里的连接工具，边界清楚比功能多更重要。</p>
+    </div>
+    <div class="rules">
+      <div class="rule">
+        <b>连接只在本机</b>
+        <p>IP、序列号、设备档案都在本机读写，不上传云端，也不需要账号。</p>
+      </div>
+      <div class="rule">
+        <b>权限不放进底层</b>
+        <p>RBAC、审计、变量白名单属于网关和业务系统，DLL 只做通信通道，避免以后被一层层补丁拖住。</p>
+      </div>
+      <div class="rule">
+        <b>写操作要留痕</b>
+        <p>参数写入需要显式确认，Web 端默认只读，真正的控制权限交给业务系统决定。</p>
+      </div>
+      <div class="rule">
+        <b>支持多系统</b>
+        <p>系统层按驱动库抽象，三菱通道已验证可用，其他系统接进来后共用同一套工作台、分组、坐标与传输界面，不用换工具也不用换习惯。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-row">
+    <div class="foot-brand">
+      <img src="logo.png" alt="" />
+      <span>DaoNCLink · CNC 本地连接客户端</span>
+    </div>
+    <div class="foot-links">
+      <a href="https://www.daomak.com" target="_blank" rel="noopener">Daomak</a>
+      <a href="https://github.com/Daomak" target="_blank" rel="noopener">GitHub</a>
+      <span>© 2026</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
