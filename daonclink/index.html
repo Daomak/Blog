@@ -86,6 +86,8 @@
 
   .nav-links a.ghost-link { color: var(--text); font-weight: 600; }
 
+  .nav-links a.cur { color: var(--accent); font-weight: 600; }
+
   /* ---------- Hero ---------- */
   .hero { padding: 62px 0 58px; }
 
@@ -170,6 +172,9 @@
     box-shadow: var(--shadow);
     overflow: hidden;
   }
+
+  /* 示意图里的具体数据做模糊处理（结构、标签保持清晰） */
+  .blur { filter: blur(4px); user-select: none; }
 
   .mock-bar {
     height: 36px;
@@ -511,6 +516,9 @@
 
   @media (max-width: 480px) {
     .wrap { padding: 0 18px; }
+    .nav { gap: 10px; }
+    .nav-links { gap: 12px; }
+    .nav-links a { font-size: 13px; }
     h1 { font-size: 27px; }
     h2 { font-size: 21px; }
     .mock { padding: 14px 13px 12px; }
@@ -531,6 +539,8 @@
       <span class="brand-name">DaoNCLink</span>
     </a>
     <nav class="nav-links">
+      <a class="cur" href="./">首页</a>
+      <a href="dll/">DLL 库</a>
       <a href="https://github.com/Daomak/DaoNCLink" target="_blank" rel="noopener">GitHub 仓库</a>
       <a class="ghost-link" href="https://www.daomak.com" target="_blank" rel="noopener">作者</a>
     </nav>
@@ -540,63 +550,65 @@
 <section class="hero" id="top">
   <div class="wrap hero-grid">
     <div>
-      <span class="badge"><span class="dot"></span> CNC 多系统 · 数据管理系统</span>
+      <span class="badge"><span class="dot"></span> CNC 多系统 数据管理系统</span>
       <h1>把车间里的机床，<br />收进<span class="grad">一个工作台</span></h1>
       <p class="hero-sub">
         DaoNCLink 直接连接机床数控系统，在一台电脑上管理多台机床：连上、分组、看坐标、传程序。
         本地运行，不经过云端，IP 与设备档案留在你自己的机器里。
       </p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="https://github.com/Daomak/DaoNCLink/releases" target="_blank" rel="noopener">Windows 版下载</a>
-        <a class="btn btn-ghost" href="https://github.com/Daomak/DaoNCLink/releases" target="_blank" rel="noopener">DLL 库下载</a>
-        <a class="btn btn-ghost" href="https://github.com/Daomak/DaoNCLink/releases" target="_blank" rel="noopener">Docker 版下载</a>
+        <a class="btn btn-primary" href="https://github.com/Daomak/DaoNCLink/releases" target="_blank" rel="noopener">Windows 端下载</a>
+        <a class="btn btn-ghost" href="https://github.com/Daomak/DaoNCLink/releases" target="_blank" rel="noopener">Docker 服务端下载</a>
+        <a class="btn btn-ghost" href="dll/">DLL 库下载</a>
       </div>
     </div>
 
     <div class="mock" aria-hidden="true">
-      <div class="mock-bar">
-        <i></i><i></i><i></i>
-        <span class="title">DaoNCLink</span>
-      </div>
-      <div class="mock-body">
-        <aside class="mock-side">
-          <div class="mock-brand"><img src="logo.png" alt="" />DaoNCLink</div>
-          <div class="mock-item on">工作台</div>
-          <div class="mock-item">设置</div>
-          <div class="mock-item">关于</div>
-          <div class="foot"><span class="ok"></span>DLL 已加载 · x64</div>
-        </aside>
-        <div class="mock-main">
-          <div class="mock-tools">
-            <span class="chip solid">添加设备</span>
-            <span class="chip">扫描网段</span>
-            <span class="chip">新建分组</span>
-          </div>
-          <div class="mock-group">一车间 <span class="count">3</span></div>
-          <div class="row">
-            <span class="ip">192.168.1.10</span>
-            <span class="num">01</span>
-            <span class="sys">三菱</span>
-            <span class="state ok"><i></i>已连接</span>
-          </div>
-          <div class="row">
-            <span class="ip">192.168.1.11</span>
-            <span class="num">02</span>
-            <span class="sys">三菱</span>
-            <span class="state wait"><i></i>连接中</span>
-          </div>
-          <div class="row">
-            <span class="ip">192.168.1.12</span>
-            <span class="num">03</span>
-            <span class="sys">三菱</span>
-            <span class="state off"><i></i>未连接</span>
-          </div>
-          <div class="coord">
-            <div class="hd"><span>坐标监控</span><span>700 ms 刷新</span></div>
-            <div class="vals">
-              <div>X<b>128.400</b></div>
-              <div>Y<b>-52.180</b></div>
-              <div>Z<b>310.005</b></div>
+      <div class="mock-inner">
+        <div class="mock-bar">
+          <i></i><i></i><i></i>
+          <span class="title">DaoNCLink</span>
+        </div>
+        <div class="mock-body">
+          <aside class="mock-side">
+            <div class="mock-brand"><img src="logo.png" alt="" />DaoNCLink</div>
+            <div class="mock-item on">工作台</div>
+            <div class="mock-item">设置</div>
+            <div class="mock-item">关于</div>
+            <div class="foot"><span class="ok"></span>DLL 已加载 · x64</div>
+          </aside>
+          <div class="mock-main">
+            <div class="mock-tools">
+              <span class="chip solid">添加设备</span>
+              <span class="chip">扫描网段</span>
+              <span class="chip">新建分组</span>
+            </div>
+            <div class="mock-group"><span class="blur">一车间</span> <span class="count blur">3</span></div>
+            <div class="row">
+              <span class="ip blur">192.168.1.10</span>
+              <span class="num blur">01</span>
+              <span class="sys blur">三菱</span>
+              <span class="state ok blur"><i></i>已连接</span>
+            </div>
+            <div class="row">
+              <span class="ip blur">192.168.1.11</span>
+              <span class="num blur">02</span>
+              <span class="sys blur">三菱</span>
+              <span class="state wait blur"><i></i>连接中</span>
+            </div>
+            <div class="row">
+              <span class="ip blur">192.168.1.12</span>
+              <span class="num blur">03</span>
+              <span class="sys blur">三菱</span>
+              <span class="state off blur"><i></i>未连接</span>
+            </div>
+            <div class="coord">
+              <div class="hd"><span>坐标监控</span><span>700 ms 刷新</span></div>
+              <div class="vals">
+                <div>X<b class="blur">128.400</b></div>
+                <div>Y<b class="blur">-52.180</b></div>
+                <div>Z<b class="blur">310.005</b></div>
+              </div>
             </div>
           </div>
         </div>
@@ -736,10 +748,18 @@
     <div class="foot-links">
       <a href="https://www.daomak.com" target="_blank" rel="noopener">Daomak</a>
       <a href="https://github.com/Daomak" target="_blank" rel="noopener">GitHub</a>
-      <span>© 2026</span>
     </div>
   </div>
 </footer>
+
+<script>
+  /* 本地 file:// 直接打开时，目录链接要补上 index.html，否则浏览器只显示文件列表 */
+  if (location.protocol === 'file:') {
+    document.querySelectorAll('a[href$="/"]').forEach(function (a) {
+      a.setAttribute('href', a.getAttribute('href') + 'index.html');
+    });
+  }
+</script>
 
 </body>
 </html>

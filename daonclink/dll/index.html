@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>DLL 库下载 · DaoNCLink</title>
+<meta name="description" content="DaoNCLink DLL 库下载：按数控系统分类，当前已发布三菱 DaoMitsubishi64.dll / DaoMitsubishi32.dll。" />
+<link rel="icon" type="image/png" href="../logo.png" />
+<meta name="theme-color" content="#eef3f9" />
+<style>
+  :root {
+    --bg: #eef3f9;
+    --card: #ffffff;
+    --text: #172033;
+    --dim: #64748b;
+    --faint: #8a97a8;
+    --line: #e2e8f0;
+    --line-soft: #edf1f6;
+    --accent: #2563eb;
+    --accent-hover: #1d4ed8;
+    --accent-soft: #dbeafe;
+    --accent-wash: #eff6ff;
+    --ok: #15803d;
+    --radius: 14px;
+    --mono: "Cascadia Mono", Consolas, "Courier New", monospace;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+    font-size: 15px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- 顶部导航 ---------- */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(238, 243, 249, 0.86);
+    backdrop-filter: saturate(180%) blur(12px);
+    border-bottom: 1px solid rgba(226, 232, 240, 0.9);
+  }
+
+  .nav { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+
+  .brand { display: flex; align-items: center; gap: 10px; }
+
+  .brand img {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    display: block;
+    box-shadow: 0 6px 14px -8px rgba(11, 18, 32, 0.7);
+  }
+
+  .brand-name { font-size: 16px; font-weight: 700; letter-spacing: 0.2px; }
+
+  .nav-links { display: flex; align-items: center; gap: 26px; }
+
+  .nav-links a { font-size: 14px; color: var(--dim); transition: color 0.2s; }
+
+  .nav-links a:hover { color: var(--text); }
+
+  .nav-links a.ghost-link { color: var(--text); font-weight: 600; }
+
+  .nav-links a.cur { color: var(--accent); font-weight: 600; }
+
+  /* ---------- 头部 ---------- */
+  .hero { padding: 40px 0 26px; }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--accent-wash);
+    border: 1px solid var(--accent-soft);
+    color: var(--accent-hover);
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+
+  .badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+
+  h1 { margin: 16px 0 12px; font-size: 38px; line-height: 1.3; letter-spacing: -0.5px; font-weight: 700; }
+
+  .grad {
+    background: linear-gradient(96deg, var(--accent) 10%, #0ea5e9 90%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .lead { margin: 0; max-width: 46em; color: var(--dim); font-size: 15.5px; }
+
+  /* ---------- 系统分类 ---------- */
+  .cats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+
+  .cat {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--dim);
+    font-size: 13.2px;
+    line-height: 1.6;
+  }
+
+  a.cat.on {
+    border-color: var(--accent);
+    background: var(--accent-wash);
+    color: var(--accent-hover);
+    font-weight: 600;
+  }
+
+  .cat.off {
+    color: #b3c0ce;
+    background: #f5f8fb;
+    border-color: var(--line-soft);
+    cursor: default;
+  }
+
+  /* ---------- 下载列表 ---------- */
+  .libs { padding: 22px 0 56px; }
+
+  .dll-list { display: grid; gap: 18px; }
+
+  .dll {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 24px 26px 24px 24px;
+    display: grid;
+    grid-template-columns: 46px minmax(0, 1fr);
+    gap: 18px;
+    scroll-margin-top: 84px;
+  }
+
+  .dll-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    background: var(--accent-wash);
+    color: var(--accent);
+  }
+
+  .dll-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+
+  .dll h2 { margin: 0; font-size: 19px; line-height: 1.5; letter-spacing: -0.1px; }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .tag.ok { background: #dcfce7; color: var(--ok); }
+
+  .dll-desc { margin: 8px 0 0; color: var(--dim); font-size: 13.8px; line-height: 1.8; }
+
+  .dll-desc code {
+    font-family: var(--mono);
+    font-size: 12.4px;
+    background: var(--line-soft);
+    padding: 1px 5px;
+    border-radius: 4px;
+    color: var(--text);
+  }
+
+  .files { display: grid; gap: 8px; margin-top: 16px; }
+
+  .file {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 10px 12px 10px 14px;
+    border: 1px solid var(--line-soft);
+    border-radius: 10px;
+    background: #fbfdff;
+  }
+
+  .file .fname { font-family: var(--mono); font-size: 13px; font-weight: 600; color: var(--text); line-height: 1.5; }
+  .file .ver {
+    display: inline-flex;
+    align-items: center;
+    margin-top: 4px;
+    padding: 1px 9px;
+    border-radius: 999px;
+    background: var(--accent-wash);
+    border: 1px solid var(--accent-soft);
+    color: var(--accent-hover);
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.6;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 11px 20px;
+    border-radius: 11px;
+    border: 1px solid transparent;
+    font-size: 14.5px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: transform 0.18s, box-shadow 0.18s, background 0.18s, border-color 0.18s;
+  }
+
+  .btn-sm { padding: 7px 15px; font-size: 13px; border-radius: 9px; }
+
+  .btn-primary {
+    color: #fff;
+    background: linear-gradient(120deg, var(--accent), #3b82f6);
+    box-shadow: 0 10px 20px -14px rgba(37, 99, 235, 0.9);
+  }
+
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 14px 24px -14px rgba(37, 99, 235, 0.95); }
+
+  .btn-ghost { color: var(--text); background: #fff; border-color: var(--line); }
+  .btn-ghost:hover { border-color: #c9d5e4; background: #fff; }
+
+  /* ---------- 页脚 ---------- */
+  footer {
+    margin-top: auto;
+    padding: 30px 0 40px;
+    background: #08111d;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    color: #7f95af;
+    font-size: 12.5px;
+  }
+
+  .foot-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; }
+
+  .foot-brand { display: flex; align-items: center; gap: 9px; color: #c6d5e6; }
+
+  .foot-brand img { width: 22px; height: 22px; border-radius: 6px; }
+
+  .foot-links { display: flex; gap: 18px; }
+  .foot-links a:hover { color: #e6eef8; }
+
+  /* ---------- 响应式 ---------- */
+  @media (max-width: 720px) {
+    .nav-links { gap: 16px; }
+    .hero { padding: 32px 0 22px; }
+    h1 { font-size: 30px; }
+    .dll { grid-template-columns: 1fr; padding: 20px 18px; gap: 12px; }
+    .dll-icon { width: 40px; height: 40px; }
+  }
+
+  @media (max-width: 480px) {
+    .wrap { padding: 0 18px; }
+    .nav { gap: 10px; }
+    .nav-links { gap: 12px; }
+    .nav-links a { font-size: 13px; }
+    h1 { font-size: 27px; }
+    .file { flex-direction: column; align-items: stretch; gap: 8px; }
+    .file .btn { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../">
+      <img src="../logo.png" alt="DaoNCLink" />
+      <span class="brand-name">DaoNCLink</span>
+    </a>
+    <nav class="nav-links">
+      <a href="../">首页</a>
+      <a class="cur" href="./">DLL 库</a>
+      <a href="https://github.com/Daomak/DaoNCLink" target="_blank" rel="noopener">GitHub 仓库</a>
+      <a class="ghost-link" href="https://www.daomak.com" target="_blank" rel="noopener">作者</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="badge"><span class="dot"></span> DLL 库 按系统与架构分开下载</span>
+    <h1>DLL 库<span class="grad">下载</span></h1>
+    <p class="lead">
+      按数控系统分类的驱动库下载页。每个系统按架构分文件，按需选择对应的 DLL 下载即可。
+    </p>
+    <div class="cats" aria-label="按数控系统分类">
+      <a class="cat on" href="#mitsubishi">三菱</a>
+      <span class="cat off" aria-disabled="true">发那科</span>
+      <span class="cat off" aria-disabled="true">新代</span>
+      <span class="cat off" aria-disabled="true">西门子</span>
+      <span class="cat off" aria-disabled="true">华中</span>
+    </div>
+  </div>
+</section>
+
+<section class="libs">
+  <div class="wrap dll-list">
+
+    <article class="dll" id="mitsubishi">
+      <div class="dll-icon">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>
+      </div>
+      <div>
+        <div class="dll-head">
+          <h2>三菱系统 API 库</h2>
+          <span class="tag ok">已发布</span>
+        </div>
+        <p class="dll-desc">
+          连接三菱数控系统的 C ABI 驱动库，提供连接、坐标与参数读写、文件传输等接口。按架构分 64 位与 32 位两个文件，放到 <code>resources\systems\mitsubishi\</code> 目录，由客户端按设备档案里的系统字段选择加载。
+        </p>
+        <div class="files">
+          <div class="file">
+            <div>
+              <div class="fname">DaoMitsubishi64.dll</div>
+              <span class="ver">v1.0.0</span>
+            </div>
+            <a class="btn btn-ghost btn-sm" href="https://github.com/Daomak/DaoNCLink/releases" target="_blank" rel="noopener">下载 64 位</a>
+          </div>
+          <div class="file">
+            <div>
+              <div class="fname">DaoMitsubishi32.dll</div>
+              <span class="ver">v1.0.0</span>
+            </div>
+            <a class="btn btn-ghost btn-sm" href="https://github.com/Daomak/DaoNCLink/releases" target="_blank" rel="noopener">下载 32 位</a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-row">
+    <div class="foot-brand">
+      <img src="../logo.png" alt="" />
+      <span>DaoNCLink · DLL 库下载</span>
+    </div>
+    <div class="foot-links">
+      <a href="../">官网首页</a>
+      <a href="https://www.daomak.com" target="_blank" rel="noopener">Daomak</a>
+      <a href="https://github.com/Daomak" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* 本地 file:// 直接打开时，目录链接要补上 index.html，否则浏览器只显示文件列表 */
+  if (location.protocol === 'file:') {
+    document.querySelectorAll('a[href$="/"]').forEach(function (a) {
+      a.setAttribute('href', a.getAttribute('href') + 'index.html');
+    });
+  }
+</script>
+
+</body>
+</html>
