@@ -1,0 +1,475 @@
+/* ============================================================
+   站点自定义样式（覆盖主题默认，不改 themes 源文件）
+   视觉基调：iOS 玻璃磨砂（frosted glass）
+   ============================================================ */
+
+/* --- 隐藏页面右侧主滚动条（代码块等内部滚动区保持原样） --- */
+html {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* 旧版 Edge */
+}
+
+html::-webkit-scrollbar {
+  width: 0 !important;
+  height: 0 !important;
+  display: none !important;
+}
+
+/* --- 作者头像：取消 hover 时的 360° 旋转 --- */
+.avatar-img img:hover {
+  transform: none;
+}
+
+/* --- 搜索弹窗：改成简约玻璃面板 --- */
+#local-search .search-dialog .search-nav {
+  margin-bottom: 10px;
+  color: var(--font-color);
+  font-size: 1.15em;
+}
+
+#local-search .search-dialog .search-nav .search-close-button {
+  color: var(--dark-grey);
+}
+
+/* 去掉剪刀 + 虚线的分隔条，换一条极细实线 */
+#local-search .search-dialog hr {
+  position: static;
+  margin: 12px 0 4px;
+  height: 0;
+  border: 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+#local-search .search-dialog hr::before {
+  content: none;
+  display: none;
+}
+
+[data-theme='dark'] #local-search .search-dialog hr {
+  border-top-color: rgba(255, 255, 255, 0.1);
+}
+
+/* 输入框：细边小圆角，聚焦时淡淡的蓝色光圈 */
+#local-search .local-search-input input {
+  padding: 7px 12px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.5);
+  color: var(--search-input-color);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#local-search .local-search-input input:focus {
+  border-color: rgba(0, 113, 227, 0.45);
+  box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.12);
+  outline: none;
+}
+
+[data-theme='dark'] #local-search .local-search-input input {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+/* ============================================================
+   玻璃磨砂视觉系统
+   ① 背景：多团低饱和光斑 + 冷灰渐变，固定不随滚动 —— 玻璃才有东西可透
+   ② 卡片 / 页脚 / 顶栏 / 弹窗：半透明 + backdrop-blur + 高光内描边
+   ============================================================ */
+:root {
+  --global-bg: #e8ecf2;
+
+  /* 玻璃面板：0.58 的不透明度刚好——再低字会糊，再高就成了白卡 */
+  --glass-alpha: 0.6;
+  --glass-blur: 22px;
+  --card-bg: rgba(255, 255, 255, 0.58);
+
+  /* label / secondaryLabel / tertiaryLabel */
+  --font-color: #1d1d1f;
+  --light-grey: #86868b;
+  --dark-grey: #6e6e73;
+
+  --search-bg: rgba(255, 255, 255, 0.6);
+  --search-input-color: #1d1d1f;
+  --text-highlight-color: #1d1d1f;
+
+  /* 玻璃边缘：上沿 1px 白高光 + 一圈极淡外描边 + 远距离柔影（无近处硬影，玻璃不落地） */
+  --card-box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.4), 0 1px 2px rgba(31, 41, 55, 0.03),
+    0 22px 44px -28px rgba(31, 41, 55, 0.32);
+  --card-hover-box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.5), 0 2px 6px rgba(31, 41, 55, 0.04),
+    0 32px 60px -30px rgba(31, 41, 55, 0.4);
+
+  --blockquote-bg: rgba(255, 255, 255, 0.35);
+  --hr-border: rgba(0, 0, 0, 0.08);
+  --hr-before-color: rgba(0, 0, 0, 0.25);
+  --tab-border-color: rgba(0, 0, 0, 0.08);
+}
+
+[data-theme='dark'] {
+  --global-bg: #0b0d10;
+  --card-bg: rgba(30, 30, 34, 0.56);
+
+  --font-color: rgba(255, 255, 255, 0.92);
+  --light-grey: #98989d;
+  --dark-grey: #a1a1a6;
+
+  --search-bg: rgba(30, 30, 34, 0.6);
+  --search-input-color: rgba(255, 255, 255, 0.92);
+  --text-highlight-color: rgba(255, 255, 255, 0.96);
+
+  --card-box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 22px 44px -28px rgba(0, 0, 0, 0.9);
+  --card-hover-box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 32px 60px -30px rgba(0, 0, 0, 0.95);
+
+  --blockquote-bg: rgba(255, 255, 255, 0.06);
+  --hr-border: rgba(255, 255, 255, 0.1);
+  --hr-before-color: rgba(255, 255, 255, 0.3);
+  --tab-border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* ---------- 背景：固定的一层光斑壁纸 ---------- */
+html {
+  background-color: #dfe6f0;
+}
+
+/* body 必须让出底色，否则会盖住下面那层固定光斑 */
+body {
+  background: transparent !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI Variable Text',
+    'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 光斑放在固定伪元素上：长文章滚动时也不会出现色带或断层 */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: #dfe6f0;
+  background-image:
+    radial-gradient(1150px 900px at 2% -6%, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0) 58%),
+    linear-gradient(164deg, #f2f6fb 0%, #e2e9f2 52%, #e7ecf4 100%);
+}
+
+[data-theme='dark'] html {
+  background-color: #08090c;
+}
+
+[data-theme='dark'] body {
+  background: transparent !important;
+}
+
+[data-theme='dark'] body::before {
+  background-color: #08090c;
+  background-image:
+    radial-gradient(1150px 900px at 2% -6%, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 58%),
+    linear-gradient(164deg, #10131a 0%, #070a0e 56%, #0a0d12 100%);
+}
+
+/* 主题自带的背景层（#web_bg）在有配置图时压住 body，这里清掉它 */
+#web_bg {
+  background: transparent !important;
+}
+
+/* ---------- 玻璃卡片 ---------- */
+.card-widget,
+.recent-post-item,
+#pagination,
+#post,
+#page,
+#archive,
+#tag,
+#category {
+  background-color: rgba(255, 255, 255, var(--glass-alpha));
+  background-image: linear-gradient(158deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0) 48%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(200%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(200%);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: var(--card-box-shadow);
+  transition: box-shadow 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme='dark'] .card-widget,
+[data-theme='dark'] .recent-post-item,
+[data-theme='dark'] #pagination,
+[data-theme='dark'] #post,
+[data-theme='dark'] #page,
+[data-theme='dark'] #archive,
+[data-theme='dark'] #tag,
+[data-theme='dark'] #category {
+  background-color: rgba(30, 30, 34, var(--glass-alpha));
+  background-image: linear-gradient(158deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0) 50%);
+}
+
+/* 侧栏三张卡（作者 / 最新文章 / 网站信息）统一底色：
+   不透明度提到 0.86，把"背后那块背景亮一点/暗一点"的影响压到几乎为零，
+   这样三张卡肉眼看起来是同一个颜色 */
+#aside-content .card-widget {
+  background-color: rgba(252, 253, 255, 0.9);
+}
+
+[data-theme='dark'] #aside-content .card-widget {
+  background-color: rgba(32, 32, 36, 0.8);
+}
+
+.recent-post-item:hover {
+  transform: translateY(-3px);
+  background-color: rgba(255, 255, 255, 0.66);
+  box-shadow: var(--card-hover-box-shadow);
+}
+
+[data-theme='dark'] .recent-post-item:hover {
+  background-color: rgba(38, 38, 42, 0.6);
+}
+
+/* ---------- 玻璃页脚 ---------- */
+#footer {
+  background-color: rgba(255, 255, 255, 0.6);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 -20px 44px -30px rgba(31, 41, 55, 0.28);
+}
+
+#footer > * {
+  color: var(--font-color);
+}
+
+#footer a {
+  color: var(--font-color);
+}
+
+#footer a:hover {
+  color: #0071e3;
+}
+
+#footer .footer-other {
+  background-color: transparent;
+}
+
+[data-theme='dark'] #footer {
+  background-color: rgba(30, 30, 34, 0.6);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 -20px 44px -30px rgba(0, 0, 0, 0.9);
+}
+
+/* ---------- 玻璃顶栏 ---------- */
+#nav {
+  background: rgba(250, 250, 252, 0.55) !important;
+  -webkit-backdrop-filter: saturate(210%) blur(28px);
+  backdrop-filter: saturate(210%) blur(28px);
+  /* 一条紧贴底边的 hairline + 一层向下的软阴影，滚动时能和内容区分开 */
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.06), 0 6px 14px -10px rgba(31, 41, 55, 0.28),
+    0 18px 40px -26px rgba(31, 41, 55, 0.4) !important;
+  border-bottom: none;
+}
+
+[data-theme='dark'] #nav {
+  background: rgba(18, 18, 22, 0.55) !important;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.07), 0 6px 14px -10px rgba(0, 0, 0, 0.7),
+    0 18px 40px -26px rgba(0, 0, 0, 0.9) !important;
+}
+
+/* 顶栏下拉 / 二级菜单也是玻璃 */
+.dropdown-menu,
+#nav .menus_items .menus_item:hover .sub-menu,
+.nav-fixed #nav {
+  background: rgba(250, 250, 252, 0.6) !important;
+  -webkit-backdrop-filter: saturate(200%) blur(24px);
+  backdrop-filter: saturate(200%) blur(24px);
+}
+
+[data-theme='dark'] .dropdown-menu,
+[data-theme='dark'] #nav .menus_items .menus_item:hover .sub-menu,
+[data-theme='dark'] .nav-fixed #nav {
+  background: rgba(18, 18, 22, 0.68) !important;
+}
+
+/* ---------- 玻璃弹窗 / 浮层 ---------- */
+#local-search .search-dialog,
+#search-mask {
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+}
+
+#local-search .search-dialog {
+  background: rgba(255, 255, 255, 0.72);
+  border-radius: 20px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.5),
+    0 34px 64px -24px rgba(20, 30, 45, 0.4);
+}
+
+[data-theme='dark'] #local-search .search-dialog {
+  background: rgba(28, 28, 32, 0.72);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 0 0 1px rgba(255, 255, 255, 0.1),
+    0 34px 64px -24px rgba(0, 0, 0, 0.95);
+}
+
+/* ---------- 右下角浮钮（设置 / 回到顶部 / 目录等）：玻璃球 + 中性色 ---------- */
+#rightside > div > button,
+#rightside > div > a {
+  background-color: rgba(255, 255, 255, 0.66);
+  color: #1d1d1f;
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.35),
+    0 8px 18px -12px rgba(31, 41, 55, 0.45);
+  transition: background-color 0.24s ease, color 0.24s ease, box-shadow 0.24s ease;
+}
+
+#rightside > div > button:hover,
+#rightside > div > a:hover {
+  background-color: rgba(255, 255, 255, 0.9);
+  color: #0071e3;
+}
+
+[data-theme='dark'] #rightside > div > button,
+[data-theme='dark'] #rightside > div > a {
+  background-color: rgba(34, 34, 38, 0.66);
+  color: rgba(255, 255, 255, 0.9);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 8px 18px -12px rgba(0, 0, 0, 0.9);
+}
+
+[data-theme='dark'] #rightside > div > button:hover,
+[data-theme='dark'] #rightside > div > a:hover {
+  background-color: rgba(54, 54, 58, 0.85);
+  color: #0a84ff;
+}
+
+#rightside .scroll-percent {
+  color: rgba(29, 29, 31, 0.55);
+}
+
+[data-theme='dark'] #rightside .scroll-percent {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+/* 页脚内的时间/自定义文本不要任何背景，避免出现白条 */
+#footer .footer_custom_text,
+#footer .footer_custom_text > div,
+#footer #runTime {
+  background: transparent !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* ---------- 内容区玻璃化的配套修正 ---------- */
+/* 只清卡片"内层"的实底，避免两层半透明叠加使卡片变实、变浑。
+   注意：#aside-content .card-info 就是作者卡本体，不能放这里，
+   否则会把作者卡的底色一起清成透明，卡片直接透出背景色 */
+.card-widget .card-content,
+.recent-post-item .recent-post-info {
+  background: transparent;
+}
+
+/* 作者卡：跟随全站玻璃卡，与侧栏其它卡片同材质（不单独设色） */
+
+/* 分页按钮也做成玻璃小片 */
+#pagination .page-number,
+#pagination .extend {
+  border-radius: 10px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+#pagination .page-number.current {
+  background: rgba(255, 255, 255, 0.75);
+  color: var(--font-color);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 1px 2px rgba(31, 41, 55, 0.06);
+}
+
+/* 卡片间距 */
+.recent-post-item {
+  margin-bottom: 24px;
+}
+
+#aside-content .card-widget {
+  margin-bottom: 22px;
+}
+
+/* 标题层级再拉开一档 */
+.recent-post-item .article-title {
+  font-size: 1.42em;
+  line-height: 1.35;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+}
+
+.card-widget .item-headline {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+#aside-content {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 桌面端正文留白加大 */
+@media screen and (min-width: 768px) {
+  #post,
+  #page {
+    padding: 2.2rem 2.4rem;
+  }
+}
+
+/* 站点名更沉一点 */
+.site-name {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* 封面图：hover 时极缓放大，只动 transform */
+.post_cover {
+  overflow: hidden;
+}
+
+.post_cover img.post-bg,
+.post_cover .post-bg {
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.recent-post-item:hover .post_cover img.post-bg,
+.recent-post-item:hover .post_cover .post-bg {
+  transform: scale(1.04);
+}
+
+/* 头像：1px 描边 + 柔和投影，浮在玻璃上 */
+.avatar-img {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.7), 0 14px 30px -16px rgba(31, 41, 55, 0.45);
+}
+
+[data-theme='dark'] .avatar-img {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 14px 30px -16px rgba(0, 0, 0, 0.95);
+}
+
+/* 链接过渡统一缓动曲线 */
+a {
+  transition: color 0.22s ease, opacity 0.22s ease;
+}
+
+/* 不支持 backdrop-filter 时退回接近实色的方案，避免字压在图上看不清 */
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .card-widget,
+  .recent-post-item,
+  #pagination,
+  #post,
+  #page {
+    background: rgba(255, 255, 255, 0.92);
+  }
+
+  #nav {
+    background: rgba(250, 250, 252, 0.95) !important;
+  }
+}
+
+
+
+
+
