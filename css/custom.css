@@ -213,21 +213,37 @@ body::before {
    不透明度提到 0.86，把"背后那块背景亮一点/暗一点"的影响压到几乎为零，
    这样三张卡肉眼看起来是同一个颜色 */
 #aside-content .card-widget {
-  background-color: rgba(252, 253, 255, 0.9);
+  background-color: rgba(252, 253, 255, 0.94);
 }
 
 [data-theme='dark'] #aside-content .card-widget {
-  background-color: rgba(32, 32, 36, 0.8);
+  background-color: rgba(32, 32, 36, 0.86);
 }
 
-.recent-post-item:hover {
+/* 首页文章卡、文章页正文卡、分页条：跟作者卡同一档底色，
+   否则同屏里侧栏 0.9 与正文 0.58 会显出两个白度。
+   主题用 #recent-posts .recent-post-item 设了 var(--card-bg)（0.58），
+   这里必须同特异性才盖得住 */
+#recent-posts .recent-post-item,
+#post,
+#pagination {
+  background-color: rgba(252, 253, 255, 0.94);
+}
+
+[data-theme='dark'] #recent-posts .recent-post-item,
+[data-theme='dark'] #post,
+[data-theme='dark'] #pagination {
+  background-color: rgba(32, 32, 36, 0.86);
+}
+
+#recent-posts .recent-post-item:hover {
   transform: translateY(-3px);
-  background-color: rgba(255, 255, 255, 0.66);
+  background-color: rgba(252, 253, 255, 0.99);
   box-shadow: var(--card-hover-box-shadow);
 }
 
-[data-theme='dark'] .recent-post-item:hover {
-  background-color: rgba(38, 38, 42, 0.6);
+[data-theme='dark'] #recent-posts .recent-post-item:hover {
+  background-color: rgba(40, 40, 44, 0.92);
 }
 
 /* ---------- 玻璃页脚 ---------- */
@@ -447,6 +463,545 @@ body::before {
 
 [data-theme='dark'] .avatar-img {
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 14px 30px -16px rgba(0, 0, 0, 0.95);
+}
+
+/* ============================================================
+   列表页：Apple 式排版（分类 / 标签 / 归档）
+   语言：超大字号页头 + 数据型瓦片 + 筛选胶囊 + sticky 年份列表
+   缓动统一用 cubic-bezier(.28, .11, .32, 1)
+   ============================================================ */
+
+/* ---------- 页头：Apple 产品页节奏（小写字标 + 大标题） ---------- */
+/* 先拆掉外层那张大卡片：内容直接落在背板上，只靠排版和分隔线组织 */
+#page:has(.category-list),
+#page:has(.tag-cloud-list),
+#archive {
+  margin-top: 2.6rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+[data-theme='dark'] #page:has(.category-list),
+[data-theme='dark'] #page:has(.tag-cloud-list),
+[data-theme='dark'] #archive {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+#page .page-title,
+#archive .article-sort-title {
+  display: block;
+  margin: 0 0 2.1rem;
+  padding: 0;
+  border: 0;
+  font-size: clamp(2rem, 4.2vw, 2.9rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.032em;
+  color: #1d1d1f;
+}
+
+#page .page-title::before,
+#archive .article-sort-title::before {
+  display: block;
+  position: static;
+  inset: auto;
+  width: auto;
+  height: auto;
+  margin: 0 0 10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1;
+  text-transform: uppercase;
+  color: rgba(29, 29, 31, 0.3);
+}
+
+/* 归档标题带数字，字号单独收一档，否则一行撑太长 */
+#archive .article-sort-title {
+  font-size: clamp(1.7rem, 3vw, 2.1rem);
+}
+
+#page:has(.category-list) .page-title::before {
+  content: 'EXPLORE';
+}
+
+#page:has(.tag-cloud-list) .page-title::before {
+  content: 'TOPICS';
+}
+
+#archive .article-sort-title::before {
+  content: 'ALL POSTS';
+}
+
+#archive .article-sort-title::after {
+  content: none;
+}
+
+/* ---------- 分类：编号瓦片（01 / 02 排版，右下挂文章数） ---------- */
+#page .category-lists {
+  margin-top: 0;
+}
+
+#page .category-list {
+  counter-reset: cat;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#page .category-list-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 108px;
+  margin: 0;
+  padding: 22px 24px 20px;
+  overflow: hidden;
+  border-radius: 20px;
+  background-color: rgba(245, 247, 251, 0.8);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), inset 0 0 0 1px rgba(255, 255, 255, 0.7),
+    0 22px 40px -30px rgba(31, 41, 55, 0.62);
+  transition: transform 0.5s cubic-bezier(0.28, 0.11, 0.32, 1), background-color 0.5s ease,
+    box-shadow 0.5s ease;
+}
+
+/* 左下角编号：靠 CSS 计数器，不用改模板 */
+/* 必须清掉主题 .list-beauty 给的 top/right 与 marker，否则会跑到卡片左上角 */
+#page .category-list-item::before {
+  counter-increment: cat;
+  content: counter(cat, decimal-leading-zero);
+  position: absolute;
+  top: auto;
+  right: auto;
+  left: 24px;
+  bottom: 19px;
+  transform: none;
+  display: block;
+  width: auto;
+  height: auto;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: rgba(29, 29, 31, 0.34);
+  transition: color 0.4s ease;
+}
+
+#page .category-list-item::marker {
+  content: none;
+}
+
+#page .category-list-item:hover {
+  transform: translateY(-4px);
+  background-color: rgba(255, 255, 255, 0.78);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 0 0 1px rgba(255, 255, 255, 0.6),
+    0 30px 52px -28px rgba(31, 41, 55, 0.62);
+}
+
+#page .category-list-item:hover::before {
+  color: rgba(0, 113, 227, 0.75);
+}
+
+#page .category-list-link {
+  display: block;
+  font-size: 1.46rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.032em;
+  color: #1d1d1f;
+  transition: color 0.4s ease;
+}
+
+#page .category-list-item:hover .category-list-link {
+  color: #0071e3;
+}
+
+/* 文章数挂在右下，读作「1 篇文章」 */
+#page .category-list-count {
+  position: absolute;
+  right: 24px;
+  bottom: 17px;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  background: none;
+  color: rgba(29, 29, 31, 0.5);
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  transition: color 0.4s ease;
+}
+
+#page .category-list-count::before {
+  content: none;
+}
+
+#page .category-list-count::after {
+  content: '篇文章';
+  font-size: 0.82rem;
+  color: rgba(29, 29, 31, 0.32);
+  transition: color 0.4s ease;
+}
+
+#page .category-list-item:hover .category-list-count,
+#page .category-list-item:hover .category-list-count::after {
+  color: rgba(0, 102, 204, 0.85);
+}
+
+/* ---------- 标签：Apple Store 式筛选胶囊（hover 反白） ---------- */
+#page .tag-cloud-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: flex-start;
+  margin-top: 0;
+  text-align: left;
+}
+
+/* 内联的随机底色和字号必须用 !important 盖掉 */
+#page .tag-cloud-list a {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.7) !important;
+  color: #1d1d1f !important;
+  font-size: 0.95rem !important;
+  font-weight: 500;
+  line-height: 1.4;
+  box-shadow: inset 0 0 0 1px rgba(29, 29, 31, 0.09), 0 1px 2px rgba(31, 41, 55, 0.05);
+  transition: background-color 0.35s ease, color 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* 主题原本用 ::before 做扫光，必须完全重置才能当 # 前缀用 */
+#page .tag-cloud-list a::before {
+  position: static;
+  top: auto;
+  left: auto;
+  z-index: auto;
+  width: auto;
+  height: auto;
+  background: none;
+  content: '#';
+  margin-right: 6px;
+  font-weight: 500;
+  color: rgba(29, 29, 31, 0.32);
+  transition: color 0.35s ease;
+}
+
+/* 取消主题"hover 时其余标签缩小变淡"的抖动 */
+#page .tag-cloud-list:hover a:not(:hover) {
+  opacity: 1;
+  transform: none;
+}
+
+/* 苹果的筛选胶囊不位移，只换色：白 -> 近黑 */
+#page .tag-cloud-list a:hover {
+  transform: none;
+  background-color: #1d1d1f !important;
+  color: #f5f5f7 !important;
+  box-shadow: 0 12px 24px -16px rgba(0, 0, 0, 0.55);
+}
+
+#page .tag-cloud-list a:hover::before {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* ---------- 归档：sticky 年份 + iOS 式列表行 ---------- */
+#archive {
+  padding: 2.8rem 3rem 3.4rem;
+}
+
+#archive .article-sort {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+#archive .article-sort::before {
+  content: none;
+}
+
+/* 年份：不吸顶，做纯排版分组标题（吸顶需要不透明底，会亮成一条白带） */
+#archive .article-sort-item.year {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin: 0;
+  padding: 22px 0 6px;
+  background: transparent;
+  font-size: 1.42rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #1d1d1f;
+}
+
+#archive .article-sort-item.year:first-child {
+  margin-top: 0;
+  padding-top: 0;
+}
+
+#archive .article-sort-item.year::before {
+  content: none;
+}
+
+/* 年份右侧拖一条渐隐细线 */
+#archive .article-sort-item.year::after {
+  content: '';
+  flex: 1 1 auto;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(29, 29, 31, 0.14), rgba(29, 29, 31, 0));
+}
+
+#archive .article-sort-item {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 14px 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: inset 0 -1px 0 rgba(29, 29, 31, 0.07);
+  transition: box-shadow 0.4s ease;
+}
+
+#archive .article-sort-item::before {
+  content: none;
+}
+
+#archive .article-sort-item:hover {
+  background: transparent;
+  box-shadow: inset 0 -1px 0 rgba(0, 113, 227, 0.35);
+}
+
+#archive .article-sort-item-img {
+  flex: 0 0 auto;
+  width: 68px;
+  height: 51px;
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 1px rgba(29, 29, 31, 0.06);
+  transition: transform 0.5s cubic-bezier(0.28, 0.11, 0.32, 1);
+}
+
+#archive .article-sort-item:hover .article-sort-item-img {
+  transform: scale(1.05);
+}
+
+#archive .article-sort-item-info {
+  position: relative;
+  flex: 1 1 auto;
+  padding: 0 42px 0 18px;
+}
+
+#archive .article-sort-item-title {
+  font-size: 1.06rem;
+  font-weight: 600;
+  letter-spacing: -0.022em;
+  color: #1d1d1f;
+  -webkit-line-clamp: 1;
+  transition: color 0.35s ease;
+}
+
+#archive .article-sort-item-title:hover {
+  color: #0071e3;
+}
+
+#archive .article-sort-item-time {
+  margin: 0 0 4px;
+  color: rgba(29, 29, 31, 0.4);
+  font-size: 0.76rem;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 行尾的 chevron，hover 时才亮起来 */
+#archive .article-sort-item-info::after {
+  content: '\203A';
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  font-size: 22px;
+  line-height: 1;
+  color: rgba(29, 29, 31, 0.26);
+  transform: translateY(-50%);
+  transition: color 0.35s ease, transform 0.35s ease;
+}
+
+#archive .article-sort-item:hover .article-sort-item-info::after {
+  color: #0071e3;
+  transform: translate(3px, -50%);
+}
+
+/* ---------- 入场：只淡入，不动 transform（避免压掉 hover 位移） ---------- */
+@keyframes listFade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+#page .category-list-item,
+#page .tag-cloud-list a {
+  animation: listFade 0.45s ease both;
+}
+
+#page .category-list-item:nth-child(2),
+#page .tag-cloud-list a:nth-child(2) {
+  animation-delay: 0.05s;
+}
+
+#page .category-list-item:nth-child(3),
+#page .tag-cloud-list a:nth-child(3) {
+  animation-delay: 0.1s;
+}
+
+#page .category-list-item:nth-child(4),
+#page .tag-cloud-list a:nth-child(4) {
+  animation-delay: 0.15s;
+}
+
+#page .category-list-item:nth-child(n + 5),
+#page .tag-cloud-list a:nth-child(n + 5) {
+  animation-delay: 0.2s;
+}
+
+/* ---------- 暗色适配 ---------- */
+[data-theme='dark'] #page .page-title,
+[data-theme='dark'] #archive .article-sort-title {
+  color: #f5f5f7;
+}
+
+[data-theme='dark'] #page .page-title::before,
+[data-theme='dark'] #archive .article-sort-title::before {
+  color: rgba(245, 245, 247, 0.36);
+}
+
+[data-theme='dark'] #page .category-list-item {
+  background-color: rgba(38, 38, 42, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), inset 0 0 0 1px rgba(255, 255, 255, 0.07),
+    0 24px 44px -32px rgba(0, 0, 0, 0.95);
+}
+
+[data-theme='dark'] #page .category-list-item:hover {
+  background-color: rgba(46, 46, 50, 0.8);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 0 0 1px rgba(255, 255, 255, 0.1),
+    0 30px 54px -30px rgba(0, 0, 0, 0.95);
+}
+
+[data-theme='dark'] #page .category-list-link {
+  color: #f5f5f7;
+}
+
+[data-theme='dark'] #page .category-list-item:hover .category-list-link {
+  color: #6cb4ff;
+}
+
+[data-theme='dark'] #page .category-list-count {
+  color: rgba(245, 245, 247, 0.42);
+}
+
+[data-theme='dark'] #page .category-list-count::after {
+  color: rgba(245, 245, 247, 0.36);
+}
+
+[data-theme='dark'] #page .category-list-item::before {
+  color: rgba(245, 245, 247, 0.32);
+}
+
+[data-theme='dark'] #page .category-list-item:hover::before {
+  color: rgba(108, 180, 255, 0.8);
+}
+
+[data-theme='dark'] #page .category-list-item:hover .category-list-count,
+[data-theme='dark'] #page .category-list-item:hover .category-list-count::after {
+  color: rgba(108, 180, 255, 0.95);
+}
+
+[data-theme='dark'] #page .tag-cloud-list a {
+  background-color: rgba(46, 46, 50, 0.66) !important;
+  color: #f5f5f7 !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+}
+
+[data-theme='dark'] #page .tag-cloud-list a::before {
+  color: rgba(245, 245, 247, 0.36);
+}
+
+[data-theme='dark'] #page .tag-cloud-list a:hover {
+  background-color: #f5f5f7 !important;
+  color: #1d1d1f !important;
+  box-shadow: 0 12px 24px -16px rgba(0, 0, 0, 0.85);
+}
+
+[data-theme='dark'] #page .tag-cloud-list a:hover::before {
+  color: rgba(29, 29, 31, 0.4);
+}
+
+[data-theme='dark'] #archive .article-sort-item.year {
+  color: #f5f5f7;
+}
+
+[data-theme='dark'] #archive .article-sort-item.year::after {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0));
+}
+
+[data-theme='dark'] #archive .article-sort-item {
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+}
+
+[data-theme='dark'] #archive .article-sort-item:hover {
+  box-shadow: inset 0 -1px 0 rgba(10, 132, 255, 0.45);
+}
+
+[data-theme='dark'] #archive .article-sort-item-img {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+[data-theme='dark'] #archive .article-sort-item-title {
+  color: #f5f5f7;
+}
+
+[data-theme='dark'] #archive .article-sort-item-title:hover {
+  color: #6cb4ff;
+}
+
+[data-theme='dark'] #archive .article-sort-item-time {
+  color: rgba(245, 245, 247, 0.42);
+}
+
+[data-theme='dark'] #archive .article-sort-item-info::after {
+  color: rgba(245, 245, 247, 0.22);
+}
+
+[data-theme='dark'] #archive .article-sort-item:hover .article-sort-item-info::after {
+  color: #6cb4ff;
 }
 
 /* 链接过渡统一缓动曲线 */
