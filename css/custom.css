@@ -76,52 +76,59 @@ html::-webkit-scrollbar {
    ② 卡片 / 页脚 / 顶栏 / 弹窗：半透明 + backdrop-blur + 高光内描边
    ============================================================ */
 :root {
-  --global-bg: #e8ecf2;
+  --global-bg: #e4e9f0;
 
-  /* 玻璃面板：0.58 的不透明度刚好——再低字会糊，再高就成了白卡 */
-  --glass-alpha: 0.6;
-  --glass-blur: 22px;
-  --card-bg: rgba(255, 255, 255, 0.58);
+  /* 玻璃面板：0.7 是"看得见背后渐变、又不糊字"的平衡点 */
+  --glass-alpha: 0.38;
+  --glass-blur: 24px;
+  --glass-sat: 165%;
+  --card-bg: rgba(252, 254, 255, 0.38);
 
-  /* label / secondaryLabel / tertiaryLabel */
-  --font-color: #1d1d1f;
-  --light-grey: #86868b;
-  --dark-grey: #6e6e73;
+  /* label / secondaryLabel / tertiaryLabel：往冷调压低一档，比纯 #1d1d1f 更沉 */
+  --font-color: #101317;
+  --light-grey: #7d8794;
+  --dark-grey: #616a76;
 
-  --search-bg: rgba(255, 255, 255, 0.6);
-  --search-input-color: #1d1d1f;
-  --text-highlight-color: #1d1d1f;
+  --search-bg: rgba(255, 255, 255, 0.66);
+  --search-input-color: #101317;
+  --text-highlight-color: #101317;
 
-  /* 玻璃边缘：上沿 1px 白高光 + 一圈极淡外描边 + 远距离柔影（无近处硬影，玻璃不落地） */
-  --card-box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.4), 0 1px 2px rgba(31, 41, 55, 0.03),
-    0 22px 44px -28px rgba(31, 41, 55, 0.32);
-  --card-hover-box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.5), 0 2px 6px rgba(31, 41, 55, 0.04),
-    0 32px 60px -30px rgba(31, 41, 55, 0.4);
+  /* 玻璃边缘：上沿高光 + 下沿反光 + 玻璃厚度描边 + 接触影 + 两层柔影 */
+  --card-box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.3), inset 0 -18px 26px -22px rgba(56, 82, 124, 0.22), inset 0 0 0 1px rgba(255, 255, 255, 0.46),
+    0 2px 4px rgba(23, 35, 58, 0.09), 0 16px 30px -16px rgba(23, 35, 58, 0.26),
+    0 40px 70px -40px rgba(23, 35, 58, 0.4);
+  --card-hover-box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.28), inset 0 0 0 1px rgba(255, 255, 255, 0.55),
+    0 2px 4px rgba(17, 24, 39, 0.05), 0 20px 38px -20px rgba(17, 24, 39, 0.3),
+    0 60px 100px -56px rgba(17, 24, 39, 0.5);
 
-  --blockquote-bg: rgba(255, 255, 255, 0.35);
-  --hr-border: rgba(0, 0, 0, 0.08);
-  --hr-before-color: rgba(0, 0, 0, 0.25);
-  --tab-border-color: rgba(0, 0, 0, 0.08);
+  --blockquote-bg: rgba(255, 255, 255, 0.4);
+  --hr-border: rgba(17, 24, 39, 0.09);
+  --hr-before-color: rgba(17, 24, 39, 0.3);
+  --tab-border-color: rgba(17, 24, 39, 0.09);
 }
 
 [data-theme='dark'] {
-  --global-bg: #0b0d10;
-  --card-bg: rgba(30, 30, 34, 0.56);
+  --global-bg: #090b10;
+  --card-bg: rgba(38, 42, 52, 0.46);
 
-  --font-color: rgba(255, 255, 255, 0.92);
-  --light-grey: #98989d;
-  --dark-grey: #a1a1a6;
+  --font-color: rgba(255, 255, 255, 0.94);
+  --light-grey: #9aa1ac;
+  --dark-grey: #a6adb8;
 
-  --search-bg: rgba(30, 30, 34, 0.6);
-  --search-input-color: rgba(255, 255, 255, 0.92);
-  --text-highlight-color: rgba(255, 255, 255, 0.96);
+  --search-bg: rgba(32, 34, 40, 0.7);
+  --search-input-color: rgba(255, 255, 255, 0.94);
+  --text-highlight-color: rgba(255, 255, 255, 0.98);
 
-  --card-box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 22px 44px -28px rgba(0, 0, 0, 0.9);
+  --card-box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.11),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.03), inset 0 0 0 1px rgba(255, 255, 255, 0.07),
+    0 1px 2px rgba(0, 0, 0, 0.5), 0 16px 30px -18px rgba(0, 0, 0, 0.85),
+    0 46px 84px -52px rgba(0, 0, 0, 0.95);
   --card-hover-box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 32px 60px -30px rgba(0, 0, 0, 0.95);
+    inset 0 -1px 0 rgba(255, 255, 255, 0.05), inset 0 0 0 1px rgba(255, 255, 255, 0.11),
+    0 2px 4px rgba(0, 0, 0, 0.55), 0 22px 40px -20px rgba(0, 0, 0, 0.9),
+    0 60px 100px -56px rgba(0, 0, 0, 0.95);
 
   --blockquote-bg: rgba(255, 255, 255, 0.06);
   --hr-border: rgba(255, 255, 255, 0.1);
@@ -129,12 +136,14 @@ html::-webkit-scrollbar {
   --tab-border-color: rgba(255, 255, 255, 0.1);
 }
 
-/* ---------- 背景：固定的一层光斑壁纸 ---------- */
+/* ---------- 背景：带磨砂颗粒的冷调壁纸 ----------
+   玻璃要"透"，背后必须真的有明暗和颗粒：一层噪点 + 三个光源 + 冷灰渐变。
+   噪点用 SVG feTurbulence 内联，尺寸 180px，overlay 混进去，全站共用一份。 */
 html {
-  background-color: #dfe6f0;
+  background-color: #e2e8f0;
 }
 
-/* body 必须让出底色，否则会盖住下面那层固定光斑 */
+/* body 必须让出底色，否则会盖住下面那层固定壁纸 */
 body {
   background: transparent !important;
   font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI Variable Text',
@@ -143,21 +152,28 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* 光斑放在固定伪元素上：长文章滚动时也不会出现色带或断层 */
+/* 壁纸放在固定伪元素上：长文章滚动时也不会出现色带或断层 */
 body::before {
   content: '';
   position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background-color: #dfe6f0;
+  background-color: #ccd8e8;
   background-image:
-    radial-gradient(1150px 900px at 2% -6%, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0) 58%),
-    linear-gradient(164deg, #f2f6fb 0%, #e2e9f2 52%, #e7ecf4 100%);
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)' opacity='0.5'/%3E%3C/svg%3E"),
+    radial-gradient(760px 620px at 6% 26%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0) 62%),
+    radial-gradient(860px 700px at 92% 42%, rgba(64, 90, 132, 0.5) 0%, rgba(64, 90, 132, 0) 64%),
+    radial-gradient(1200px 900px at 40% -12%, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 55%),
+    radial-gradient(1100px 860px at 104% 108%, rgba(58, 84, 124, 0.34) 0%, rgba(58, 84, 124, 0) 60%),
+    radial-gradient(900px 760px at 0% 104%, rgba(104, 128, 164, 0.4) 0%, rgba(104, 128, 164, 0) 64%),
+    linear-gradient(158deg, #eef3fa 0%, #e1e9f4 34%, #d3dfee 68%, #c2d0e2 100%);
+  background-size: 180px 180px, auto, auto, auto, auto, auto, auto;
+  background-blend-mode: overlay, normal, normal, normal, normal, normal, normal;
 }
 
 [data-theme='dark'] html {
-  background-color: #08090c;
+  background-color: #07090d;
 }
 
 [data-theme='dark'] body {
@@ -165,10 +181,15 @@ body::before {
 }
 
 [data-theme='dark'] body::before {
-  background-color: #08090c;
+  background-color: #07090d;
   background-image:
-    radial-gradient(1150px 900px at 2% -6%, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 58%),
-    linear-gradient(164deg, #10131a 0%, #070a0e 56%, #0a0d12 100%);
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)' opacity='0.34'/%3E%3C/svg%3E"),
+    radial-gradient(1020px 740px at 10% -12%, rgba(126, 158, 212, 0.22) 0%, rgba(126, 158, 212, 0) 60%),
+    radial-gradient(940px 760px at 90% 112%, rgba(74, 96, 136, 0.34) 0%, rgba(74, 96, 136, 0) 64%),
+    radial-gradient(760px 620px at 4% 106%, rgba(46, 58, 80, 0.5) 0%, rgba(46, 58, 80, 0) 66%),
+    linear-gradient(166deg, #141922 0%, #0b0e14 50%, #05070a 100%);
+  background-size: 180px 180px, auto, auto, auto, auto, auto, auto;
+  background-blend-mode: overlay, normal, normal, normal, normal, normal, normal;
 }
 
 /* 主题自带的背景层（#web_bg）在有配置图时压住 body，这里清掉它 */
@@ -176,82 +197,69 @@ body::before {
   background: transparent !important;
 }
 
-/* ---------- 玻璃卡片 ---------- */
+/* ---------- 玻璃卡片：全站一套材质 ----------
+   一处定义，所有容器共用 var(--card-bg) 与 --card-box-shadow，
+   所以任何两张卡的计算背景色都完全相同。 */
 .card-widget,
-.recent-post-item,
+#recent-posts .recent-post-item,
 #pagination,
 #post,
 #page,
 #archive,
 #tag,
 #category {
-  background-color: rgba(255, 255, 255, var(--glass-alpha));
-  background-image: linear-gradient(158deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0) 48%);
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(200%);
-  backdrop-filter: blur(var(--glass-blur)) saturate(200%);
-  border-radius: 18px;
+  background-color: var(--card-bg);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23f)' opacity='0.38'/%3E%3C/svg%3E"),
+    linear-gradient(158deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.02) 46%,
+      rgba(255, 255, 255, 0) 64%);
+  background-size: 140px 140px, auto;
+  background-blend-mode: overlay, normal;
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+  border-radius: 22px;
   overflow: hidden;
   box-shadow: var(--card-box-shadow);
-  transition: box-shadow 0.34s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: box-shadow 0.42s cubic-bezier(0.28, 0.11, 0.32, 1),
+    transform 0.42s cubic-bezier(0.28, 0.11, 0.32, 1),
+    background-color 0.42s cubic-bezier(0.28, 0.11, 0.32, 1);
 }
 
 [data-theme='dark'] .card-widget,
-[data-theme='dark'] .recent-post-item,
+[data-theme='dark'] #recent-posts .recent-post-item,
 [data-theme='dark'] #pagination,
 [data-theme='dark'] #post,
 [data-theme='dark'] #page,
 [data-theme='dark'] #archive,
 [data-theme='dark'] #tag,
 [data-theme='dark'] #category {
-  background-color: rgba(30, 30, 34, var(--glass-alpha));
-  background-image: linear-gradient(158deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0) 50%);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23f)' opacity='0.12'/%3E%3C/svg%3E"),
+    linear-gradient(158deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.02) 44%,
+      rgba(255, 255, 255, 0) 62%);
+  background-size: 140px 140px, auto;
+  background-blend-mode: overlay, normal;
 }
 
-/* 侧栏三张卡（作者 / 最新文章 / 网站信息）统一底色：
-   不透明度提到 0.86，把"背后那块背景亮一点/暗一点"的影响压到几乎为零，
-   这样三张卡肉眼看起来是同一个颜色 */
+/* 侧栏三张卡（作者 / 最新文章 / 网站信息）与正文同材质，不再单独调透明度 */
 #aside-content .card-widget {
-  background-color: rgba(252, 253, 255, 0.94);
-}
-
-[data-theme='dark'] #aside-content .card-widget {
-  background-color: rgba(32, 32, 36, 0.86);
-}
-
-/* 首页文章卡、文章页正文卡、分页条：跟作者卡同一档底色，
-   否则同屏里侧栏 0.9 与正文 0.58 会显出两个白度。
-   主题用 #recent-posts .recent-post-item 设了 var(--card-bg)（0.58），
-   这里必须同特异性才盖得住 */
-#recent-posts .recent-post-item,
-#post,
-#pagination {
-  background-color: rgba(252, 253, 255, 0.94);
-}
-
-[data-theme='dark'] #recent-posts .recent-post-item,
-[data-theme='dark'] #post,
-[data-theme='dark'] #pagination {
-  background-color: rgba(32, 32, 36, 0.86);
+  background-color: var(--card-bg);
 }
 
 #recent-posts .recent-post-item:hover {
-  transform: translateY(-3px);
-  background-color: rgba(252, 253, 255, 0.99);
+  transform: translateY(-4px);
   box-shadow: var(--card-hover-box-shadow);
 }
 
-[data-theme='dark'] #recent-posts .recent-post-item:hover {
-  background-color: rgba(40, 40, 44, 0.92);
+#aside-content .card-widget:hover {
+  box-shadow: var(--card-hover-box-shadow);
 }
 
 /* ---------- 玻璃页脚 ---------- */
 #footer {
-  background-color: rgba(255, 255, 255, 0.6);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  backdrop-filter: blur(20px) saturate(180%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 -20px 44px -30px rgba(31, 41, 55, 0.28);
+  background-color: rgba(255, 255, 255, 0.62);
+  -webkit-backdrop-filter: blur(28px) saturate(170%);
+  backdrop-filter: blur(28px) saturate(170%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 -1px 0 rgba(17, 24, 39, 0.07),
+    0 -26px 54px -34px rgba(17, 24, 39, 0.35);
 }
 
 #footer > * {
@@ -266,45 +274,57 @@ body::before {
   color: #0071e3;
 }
 
+/* 页脚收窄：主题默认上下各 40px 太厚，压到 20px 左右，整体更紧凑 */
 #footer .footer-other {
+  padding: 1.05rem 1rem 1.15rem !important;
   background-color: transparent;
+  line-height: 1.75;
+}
+
+#footer .footer-other .copyright,
+#footer .footer-other .framework-info,
+#footer .footer-other .footer_custom_text {
+  font-size: 0.85rem;
+  line-height: 1.75;
 }
 
 [data-theme='dark'] #footer {
-  background-color: rgba(30, 30, 34, 0.6);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 -20px 44px -30px rgba(0, 0, 0, 0.9);
+  background-color: rgba(24, 26, 31, 0.66);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 -1px 0 rgba(0, 0, 0, 0.6),
+    0 -26px 54px -34px rgba(0, 0, 0, 0.95);
 }
 
 /* ---------- 玻璃顶栏 ---------- */
 #nav {
-  background: rgba(250, 250, 252, 0.55) !important;
-  -webkit-backdrop-filter: saturate(210%) blur(28px);
-  backdrop-filter: saturate(210%) blur(28px);
-  /* 一条紧贴底边的 hairline + 一层向下的软阴影，滚动时能和内容区分开 */
-  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.06), 0 6px 14px -10px rgba(31, 41, 55, 0.28),
-    0 18px 40px -26px rgba(31, 41, 55, 0.4) !important;
+  background: rgba(247, 249, 252, 0.5) !important;
+  -webkit-backdrop-filter: saturate(190%) blur(34px);
+  backdrop-filter: saturate(190%) blur(34px);
+  /* 贴底 hairline + 两层向下柔影，滚动时和内容分层 */
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), 0 1px 0 rgba(17, 24, 39, 0.05),
+    0 8px 18px -12px rgba(17, 24, 39, 0.22), 0 24px 48px -34px rgba(17, 24, 39, 0.4) !important;
   border-bottom: none;
 }
 
 [data-theme='dark'] #nav {
-  background: rgba(18, 18, 22, 0.55) !important;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.07), 0 6px 14px -10px rgba(0, 0, 0, 0.7),
-    0 18px 40px -26px rgba(0, 0, 0, 0.9) !important;
+  background: rgba(12, 14, 19, 0.66) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 1px 0 rgba(0, 0, 0, 0.7),
+    0 8px 18px -12px rgba(0, 0, 0, 0.75), 0 24px 48px -34px rgba(0, 0, 0, 0.95) !important;
 }
 
 /* 顶栏下拉 / 二级菜单也是玻璃 */
 .dropdown-menu,
 #nav .menus_items .menus_item:hover .sub-menu,
 .nav-fixed #nav {
-  background: rgba(250, 250, 252, 0.6) !important;
-  -webkit-backdrop-filter: saturate(200%) blur(24px);
-  backdrop-filter: saturate(200%) blur(24px);
+  background: rgba(247, 249, 252, 0.62) !important;
+  -webkit-backdrop-filter: saturate(190%) blur(30px);
+  backdrop-filter: saturate(190%) blur(30px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 20px 44px -26px rgba(17, 24, 39, 0.4) !important;
 }
 
 [data-theme='dark'] .dropdown-menu,
 [data-theme='dark'] #nav .menus_items .menus_item:hover .sub-menu,
 [data-theme='dark'] .nav-fixed #nav {
-  background: rgba(18, 18, 22, 0.68) !important;
+  background: rgba(16, 18, 23, 0.8) !important;
 }
 
 /* ---------- 玻璃弹窗 / 浮层 ---------- */
@@ -330,7 +350,11 @@ body::before {
 /* ---------- 右下角浮钮（设置 / 回到顶部 / 目录等）：玻璃球 + 中性色 ---------- */
 #rightside > div > button,
 #rightside > div > a {
-  background-color: rgba(255, 255, 255, 0.66);
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.58);
   color: #1d1d1f;
   -webkit-backdrop-filter: blur(14px) saturate(150%);
   backdrop-filter: blur(14px) saturate(150%);
@@ -571,11 +595,12 @@ body::before {
   padding: 22px 24px 20px;
   overflow: hidden;
   border-radius: 20px;
-  background-color: rgba(245, 247, 251, 0.8);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  backdrop-filter: blur(20px) saturate(180%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), inset 0 0 0 1px rgba(255, 255, 255, 0.7),
-    0 22px 40px -30px rgba(31, 41, 55, 0.62);
+  background-color: var(--card-bg);
+  background-image: linear-gradient(158deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.02) 46%,
+      rgba(255, 255, 255, 0) 64%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+  box-shadow: var(--card-box-shadow);
   transition: transform 0.5s cubic-bezier(0.28, 0.11, 0.32, 1), background-color 0.5s ease,
     box-shadow 0.5s ease;
 }
@@ -612,7 +637,7 @@ body::before {
 
 #page .category-list-item:hover {
   transform: translateY(-4px);
-  background-color: rgba(255, 255, 255, 0.78);
+  background-color: rgba(252, 254, 255, 0.6);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 0 0 1px rgba(255, 255, 255, 0.6),
     0 30px 52px -28px rgba(31, 41, 55, 0.62);
 }
@@ -688,12 +713,15 @@ body::before {
   align-items: center;
   padding: 10px 18px;
   border-radius: 999px;
-  background-color: rgba(255, 255, 255, 0.7) !important;
-  color: #1d1d1f !important;
+  background-color: rgba(255, 255, 255, 0.52) !important;
+  color: #101317 !important;
   font-size: 0.95rem !important;
   font-weight: 500;
   line-height: 1.4;
-  box-shadow: inset 0 0 0 1px rgba(29, 29, 31, 0.09), 0 1px 2px rgba(31, 41, 55, 0.05);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  backdrop-filter: blur(16px) saturate(160%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), inset 0 0 0 1px rgba(255, 255, 255, 0.6),
+    0 6px 14px -10px rgba(23, 35, 58, 0.4);
   transition: background-color 0.35s ease, color 0.35s ease, box-shadow 0.35s ease;
 }
 
@@ -1028,3 +1056,22 @@ a {
 
 
 
+
+/* ---------- 版式留白：Apple 式大边距，卡片不再贴边，阴影才有呼吸空间 ---------- */
+@media screen and (min-width: 992px) {
+  #content-inner {
+    padding-left: 2.4rem;
+    padding-right: 2.4rem;
+  }
+
+  #recent-posts > .recent-post-item,
+  #aside-content > .card-widget {
+    margin-bottom: 1.5rem;
+  }
+}
+@media screen and (max-width: 991px) {
+  #content-inner {
+    padding-left: 0.7rem;
+    padding-right: 0.7rem;
+  }
+}
