@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>关于我 | Daomak - Blog</title><meta name="author" content="Daomak"><meta name="copyright" content="Daomak"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#f5f5f7"><meta name="description" content="攒下沿途所得，留予同路人参考。">
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>关于我 | Daomak - Blog</title><meta name="author" content="Daomak"><meta name="copyright" content="Daomak"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#fbfbfd"><meta name="description" content="攒下沿途所得，留予同路人参考。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="关于我">
 <meta property="og:url" content="https://www.daomak.com/about/index.html">
@@ -7,7 +7,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://www.daomak.com/img/avatar.webp">
 <meta property="article:published_time" content="2019-12-13T16:31:53.000Z">
-<meta property="article:modified_time" content="2029-12-13T16:40:00.000Z">
+<meta property="article:modified_time" content="2026-12-31T16:00:00.000Z">
 <meta property="article:author" content="Daomak">
 <meta property="article:tag" content="Daomak,daomak,Hexo,Blog,IT">
 <meta name="twitter:card" content="summary">
@@ -115,13 +115,13 @@
       const activateDarkMode = () => {
         document.documentElement.dataset.theme = 'dark'
         if (metaThemeColor !== null) {
-          metaThemeColor.setAttribute('content', '#000000')
+          metaThemeColor.setAttribute('content', '#09090c')
         }
       }
       const activateLightMode = () => {
         document.documentElement.dataset.theme = 'light'
         if (metaThemeColor !== null) {
-          metaThemeColor.setAttribute('content', '#f5f5f7')
+          metaThemeColor.setAttribute('content', '#fbfbfd')
         }
       }
 
@@ -151,7 +151,7 @@
   root: '/',
   algolia: undefined,
   localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
-  translate: {"defaultEncoding":2,"translateDelay":0,"msgToTraditionalChinese":"繁","msgToSimplifiedChinese":"簡"},
+  translate: undefined,
   highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":true,"highlightMacStyle":true},
   copy: {
     success: '复制成功',
@@ -162,7 +162,7 @@
     homepage: false,
     post: false
   },
-  runtime: '',
+  runtime: '天',
   dateSuffix: {
     just: '刚刚',
     min: '分钟前',
@@ -191,32 +191,88 @@
   isHighlightShrink: false,
   isToc: false,
   pageType: 'page'
-}</script><link rel="stylesheet" href="/css/custom.css?v=20270101i"><meta name="generator" content="Hexo 8.1.2"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/avatar.webp" onerror="this.onerror=null;this.src='/img/friend_404.webp'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">2</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">2</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">2</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><span class="site-page group"><span> 文章</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></li><li><a class="site-page child" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></li></ul></div><div class="menus_item"><span class="site-page group"><span> 我的</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" target="_blank" rel="noopener" href="https://nas.daomak.com:5667"><i class="fa-fw fas fa-cloud"></i><span> NAS</span></a></li><li><a class="site-page child" href="/daokits/"><i class="fa-fw fa fa-briefcase"></i><span> DaoKits</span></a></li></ul></div><div class="menus_item"><span class="site-page group"><span> 关于</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/about/"><i class="fa-fw fas fa-user"></i><span> 关于我</span></a></li><li><a class="site-page child" href="/site/"><i class="fa-fw fa fa-server"></i><span> 关于网站</span></a></li><li><a class="site-page child" href="/link/"><i class="fa-fw fas fa-link"></i><span> 技术支持</span></a></li></ul></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://github.com/Daomak"><i class="fa-fw fab fa-github"></i><span> GitHub</span></a></div><div class="menus_item"><a class="site-page" href="/love"><i class="fa-fw fa fa-heart"></i><span> Love</span></a></div></div></div></div><div class="page" id="body-wrap"><header class="not-top-img" id="page-header"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">Daomak - Blog</span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><span class="site-page group"><span> 文章</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></li><li><a class="site-page child" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></li></ul></div><div class="menus_item"><span class="site-page group"><span> 我的</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" target="_blank" rel="noopener" href="https://nas.daomak.com:5667"><i class="fa-fw fas fa-cloud"></i><span> NAS</span></a></li><li><a class="site-page child" href="/daokits/"><i class="fa-fw fa fa-briefcase"></i><span> DaoKits</span></a></li></ul></div><div class="menus_item"><span class="site-page group"><span> 关于</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/about/"><i class="fa-fw fas fa-user"></i><span> 关于我</span></a></li><li><a class="site-page child" href="/site/"><i class="fa-fw fa fa-server"></i><span> 关于网站</span></a></li><li><a class="site-page child" href="/link/"><i class="fa-fw fas fa-link"></i><span> 技术支持</span></a></li></ul></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://github.com/Daomak"><i class="fa-fw fab fa-github"></i><span> GitHub</span></a></div><div class="menus_item"><a class="site-page" href="/love"><i class="fa-fw fa fa-heart"></i><span> Love</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><h1 class="title-seo">关于我</h1></header><main class="layout hide-aside" id="content-inner"><div id="page"><div class="page-title">关于我</div><div class="container" id="article-container"><blockquote>
-<p>攒下沿途所得，留予同路人参考。</p>
-</blockquote>
-<h2 id="这个博客是什么"><a href="#这个博客是什么" class="headerlink" title="这个博客是什么"></a>这个博客是什么</h2><p>一个人的笔记本，摊开放在这里。</p>
-<p>走过的路、试过的错、想通的事，能写清楚的都写上。写不清楚的，就先空着——空着总比写半句错话强。</p>
-<h2 id="这里能读到什么"><a href="#这里能读到什么" class="headerlink" title="这里能读到什么"></a>这里能读到什么</h2><ul>
-<li><strong>做成一件事的过程</strong>：从不知道怎么办，到最后办成，中间绕过的那些弯</li>
-<li><strong>方法</strong>：同一类问题反复出现之后，总结出来的那点规律</li>
-<li><strong>材料</strong>：查过的文档、用过的工具、读过的书，觉得值得留一份的</li>
-<li><strong>判断</strong>：当时为什么这么选，事后看对不对</li>
-</ul>
-<p>不保证周全，也不追求体系。一个人的视角，本来就有限。</p>
-<h2 id="几条规矩"><a href="#几条规矩" class="headerlink" title="几条规矩"></a>几条规矩</h2><ul>
-<li>只写亲手验证过的。没试过的不写”应该可以”。</li>
-<li>结论带条件。脱离条件的结论，等于没说。</li>
-<li>会错。错了就改，改了留痕，不悄悄抹掉。</li>
-<li>借用别人的东西会注明来处；能追溯到谁，就写谁。</li>
-<li>不写”十分钟精通””看完就会”这类东西。</li>
-</ul>
-<h2 id="关于本站"><a href="#关于本站" class="headerlink" title="关于本站"></a>关于本站</h2><p>纯静态，无广告、无弹窗、无订阅引导。</p>
-<p>只用最基础的访问量统计看个大概，不埋追踪，不留读者信息。</p>
-<p><strong>转载</strong>：署名并保留原文链接即可，不必事先打招呼；商用或整站搬运，请先联系。</p>
-<h2 id="联系"><a href="#联系" class="headerlink" title="联系"></a>联系</h2><ul>
-<li>GitHub：<a target="_blank" rel="noopener" href="https://github.com/Daomak">github.com&#x2F;Daomak</a></li>
-<li>勘误：文章有问题直接提。被写错的东西，别人照着做是会出事的。</li>
-</ul>
-<hr>
-<p>如果这里某一段让你少绕一个弯，这些字就没有白写。</p>
-</div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2019 - 2027 By Daomak</span></div><div class="footer_custom_text"><div class="footer_custom_text"><span id="runTime"></span><script>let st=new Date("2019/01/01 00:00:00").getTime();function f(n){return n<10?"0"+n:n;}setInterval(function(){let t=Date.now()-st;let d=Math.floor(t/86400000);let h=Math.floor((t%86400000)/3600000);let m=Math.floor((t%3600000)/60000);let s=Math.floor((t%60000)/1000);document.getElementById("runTime").innerText="本网站已运行 "+d+"天"+h+"小时"+f(m)+"分"+f(s)+"秒";},1000);</script></div></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="translateLink" type="button" title="简繁转换">繁</button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.3"></script><script src="/js/main.js?v=5.7.3"></script><script src="/js/tw_cn.js?v=5.7.3"></script><div class="js-pjax"></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.7.3"></script></div></div></body></html>
+}</script><link rel="stylesheet" href="/css/custom.css?v=20270102be"><meta name="generator" content="Hexo 8.1.2"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/avatar.webp" onerror="this.onerror=null;this.src='/img/icon-fallback.svg'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">2</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">2</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">2</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><span class="site-page group"><span> 文章</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></li><li><a class="site-page child" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></li></ul></div><div class="menus_item"><span class="site-page group"><span> 我的</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" target="_blank" rel="noopener" href="https://nas.daomak.com:5667"><i class="fa-fw fas fa-cloud"></i><span> NAS</span></a></li><li><a class="site-page child" href="/daokits/"><i class="fa-fw fa fa-briefcase"></i><span> DaoKits</span></a></li></ul></div><div class="menus_item"><span class="site-page group"><span> 关于</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/about/"><i class="fa-fw fas fa-user"></i><span> 关于我</span></a></li><li><a class="site-page child" href="/site/"><i class="fa-fw fa fa-server"></i><span> 关于网站</span></a></li><li><a class="site-page child" href="/link/"><i class="fa-fw fas fa-link"></i><span> 技术支持</span></a></li></ul></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://github.com/Daomak"><i class="fa-fw fab fa-github"></i><span> GitHub</span></a></div><div class="menus_item"><a class="site-page" href="/love"><i class="fa-fw fa fa-heart"></i><span> Love</span></a></div></div></div></div><div class="page" id="body-wrap"><header class="not-top-img" id="page-header"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">Daomak - Blog</span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><span class="site-page group"><span> 文章</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></li><li><a class="site-page child" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></li></ul></div><div class="menus_item"><span class="site-page group"><span> 我的</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" target="_blank" rel="noopener" href="https://nas.daomak.com:5667"><i class="fa-fw fas fa-cloud"></i><span> NAS</span></a></li><li><a class="site-page child" href="/daokits/"><i class="fa-fw fa fa-briefcase"></i><span> DaoKits</span></a></li></ul></div><div class="menus_item"><span class="site-page group"><span> 关于</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/about/"><i class="fa-fw fas fa-user"></i><span> 关于我</span></a></li><li><a class="site-page child" href="/site/"><i class="fa-fw fa fa-server"></i><span> 关于网站</span></a></li><li><a class="site-page child" href="/link/"><i class="fa-fw fas fa-link"></i><span> 技术支持</span></a></li></ul></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://github.com/Daomak"><i class="fa-fw fab fa-github"></i><span> GitHub</span></a></div><div class="menus_item"><a class="site-page" href="/love"><i class="fa-fw fa fa-heart"></i><span> Love</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><h1 class="title-seo">关于我</h1></header><main class="layout hide-aside" id="content-inner"><div id="page"><div class="page-title">关于我</div><div class="container" id="article-container">
+<div class="ab-wrap">
+
+<section class="ab-hero">
+  <div class="ab-eyebrow">ABOUT</div>
+  <div class="ab-hero-main">
+    <img class="ab-avatar" src="/img/avatar.webp" alt="Daomak" loading="lazy">
+    <div class="ab-hero-text">
+      <h1 class="ab-name">Daomak</h1>
+      <p class="ab-tag">一个人的笔记本，摊开放在这里。</p>
+    </div>
+  </div>
+</section>
+
+<div class="ab-grid">
+
+  <section class="ab-card ab-wide">
+    <div class="ab-head">
+      <span class="ab-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.4" r="3.6"/><path d="M4.6 20c.6-3.6 3.7-6 7.4-6s6.8 2.4 7.4 6"/></svg></span>
+      <h2>关于我</h2>
+    </div>
+    <p>Daomak 是拼出来的名字：<b>Dao</b> 取自我名字的最后一个字，<b>mak</b> 取自 maker——创作者，也是开发者。合起来没什么宏大含义，就是一个做东西的人。</p>
+    <p>做事的路数和这名字差不多：先弄明白，再动手；做完把绕过的弯写下来，下一次少绕一遍。对细节有点固执，一条线的粗细、一个按钮的位置，能反复改到看着顺眼为止。</p>
+    <p>自我介绍写不来，就用一句代替：手上的东西，做到能用为止。</p>
+    <p class="ab-note">写东西不是为了输出观点，是给踩过的坑留个记号。</p>
+  </section>
+
+  <section class="ab-card ab-o1">
+    <div class="ab-head">
+      <span class="ab-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.2A2.2 2.2 0 0 1 6.2 4H20v13.2H6.6A2.6 2.6 0 0 0 4 19.8V6.2Z"/><path d="M20 17.2V20H6.6A2.6 2.6 0 0 1 4 17.4"/><path d="M8 8h8M8 11.4h5.4"/></svg></span>
+      <h2>这个博客是什么</h2>
+    </div>
+    <p>走过的路、试过的错、想通的事，能写清楚的都写上。写不清楚的，就先空着——空着总比写半句错话强。</p>
+    <p class="ab-note">更新不定期。写完就发，没写完的就留在草稿里。</p>
+  </section>
+
+  <section class="ab-card ab-o4">
+    <div class="ab-head">
+      <span class="ab-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.4" y="5.4" width="17.2" height="13.2" rx="2.4"/><path d="m4.4 7.2 7.6 5.6 7.6-5.6"/></svg></span>
+      <h2>联系</h2>
+    </div>
+    <p>文章有问题直接提——被写错的东西，别人照着做是会出事的。</p>
+    <div class="ab-links">
+      <a class="ab-link" href="https://github.com/Daomak" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        GitHub
+      </a>
+    </div>
+  </section>
+
+  <section class="ab-card ab-o2">
+    <div class="ab-head">
+      <span class="ab-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.4h10.5M9.5 12h10.5M9.5 17.6h10.5"/><rect x="3.4" y="4.6" width="3.4" height="3.4" rx="1"/><rect x="3.4" y="10.2" width="3.4" height="3.4" rx="1"/><rect x="3.4" y="15.8" width="3.4" height="3.4" rx="1"/></svg></span>
+      <h2>这里能读到什么</h2>
+    </div>
+    <ul class="ab-list">
+      <li><b>过程</b>从不知道怎么办，到最后办成，中间绕过的那些弯</li>
+      <li><b>方法</b>同一类问题反复出现之后，总结出来的那点规律</li>
+      <li><b>材料</b>查过的文档、用过的工具、读过的书，觉得值得留一份的</li>
+      <li><b>判断</b>当时为什么这么选，事后看对不对</li>
+    </ul>
+    <p class="ab-note">不保证周全，也不追求体系。一个人的视角，本来就有限。</p>
+  </section>
+
+  <section class="ab-card ab-o3">
+    <div class="ab-head">
+      <span class="ab-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 19 6v5.6c0 4.1-2.9 7.2-7 9.2-4.1-2-7-5.1-7-9.2V6l7-2.8Z"/><path d="m8.9 11.9 2.2 2.2 4-4.2"/></svg></span>
+      <h2>几条规矩</h2>
+    </div>
+    <ul class="ab-list">
+      <li>只写亲手验证过的。没试过的不写“应该可以”。</li>
+      <li>结论带条件。脱离条件的结论，等于没说。</li>
+      <li>会错。错了就改，改了留痕，不悄悄抹掉。</li>
+      <li>借用别人的东西会注明来处；能追溯到谁，就写谁。</li>
+      <li>不写“十分钟精通”“看完就会”这类东西。</li>
+    </ul>
+  </section>
+
+</div>
+
+<p class="ab-sign">如果这里某一段让你少绕一个弯，这些字就没有白写。</p>
+
+</div>
+
+</div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"></div><div class="footer_custom_text"><div class="footer-inner"><p class="footer-meta"><span class="footer-copy">© 2019–<span id="copyYear">2027</span> Daomak</span><i class="footer-sep"></i><span id="runTime" class="footer-run"></span><i class="footer-sep"></i><span class="footer-tech">Hexo × Butterfly</span></p><script>(function(){var el=document.getElementById("runTime"),yr=document.getElementById("copyYear");if(!el)return;if(yr)yr.textContent=new Date().getFullYear();var st=new Date("2019-01-01T00:00:00+08:00").getTime();var last=-1;function pad(n){return n<10?"0"+n:n}function tick(){var t=Date.now()-st;if(t<0)t=0;var d=Math.floor(t/864e5),h=Math.floor(t%864e5/36e5),m=Math.floor(t%36e5/6e4),s=Math.floor(t%6e4/1e3);var txt="已运行 <b>"+d+"</b> 天 "+h+" 小时 "+pad(m)+" 分 "+pad(s)+" 秒";if(txt!==last){last=txt;el.innerHTML=txt}}tick();if(document.hidden===false)setInterval(tick,1000);else{setInterval(tick,1000)}})();</script></div></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.3"></script><script src="/js/main.js?v=5.7.3"></script><div class="js-pjax"></div><script src="/js/img-pending.js" defer></script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.7.3"></script></div></div></body></html>

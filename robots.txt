@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+# 站点暂未生成 sitemap.xml；如需提交搜索引擎，可安装 hexo-generator-sitemap 后在此加一行 Sitemap
